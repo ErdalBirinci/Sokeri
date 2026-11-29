@@ -1,0 +1,289 @@
+# Sokeri Six
+
+**Six small tools for type 1 diabetes, none of them a server.**
+
+The marketing site for six independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
+extension, an exercise planner, a meal memory, a clinic report and a day you can replay. One long page,
+built as a static site, with no accounts, no analytics and no backend.
+
+- **Live site:** https://erdalbirinci.github.io/Sokeri/
+- **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/Sokeri/privacy.html
+- **Status:** deployed by GitHub Actions on every push to `main`
+
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Six home page: a headline reading Six tools for type 1. Not one of them phones home, next to a rotating constellation of six coloured nodes." width="880">
+</p>
+
+---
+
+## Contents
+
+- [What this is](#what-this-is)
+- [The six tools](#the-six-tools)
+- [The page, section by section](#the-page-section-by-section)
+- [Screenshots](#screenshots)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Deployment](#deployment)
+- [Editing the content](#editing-the-content)
+- [Design system](#design-system)
+- [Privacy and compliance](#privacy-and-compliance)
+- [Accessibility](#accessibility)
+- [Browser support](#browser-support)
+- [Licence](#licence)
+
+---
+
+## What this is
+
+A single-page site that introduces six separate projects and lets a visitor work out which one to start
+with. It is deliberately not a product: there is no sign-up, no dashboard, no server, no database, no
+tracking and no build-time dependency on a third-party service.
+
+Everything the page states about the tools is a claim about the tools themselves — an Android Auto app
+that reads the CGM notification, a Manifest V3 extension, two installable PWAs, a browser-only report
+generator and a plain-HTML simulation. The site never implies medical function: each tool is described as
+*not* a medical device and *not* a dosing calculator, and the footer repeats it.
+
+**What it is not:** a medical device, a dosing calculator, medical advice, or a place to enter health
+data. Nothing you type anywhere on this site is collected or transmitted.
+
+## The six tools
+
+| # | Tool | The moment it owns | Runs on | Data stays | Links |
+| --- | --- | --- | --- | --- | --- |
+| 01 | **SokeriPilot** | Behind the wheel | Android 8.0+ · Android Auto | Phone storage (network only if you add Nightscout) | [site](https://erdalbirinci.github.io/SokeriPilot/) · [repo](https://github.com/ErdalBirinci/SokeriPilot) |
+| 02 | **SokeriExtension** | A glance in the browser | Chrome MV3 · Libre & Dexcom | `chrome.storage` | [site](https://erdalbirinci.github.io/SokeriExtension/) · [repo](https://github.com/ErdalBirinci/SokeriExtension) |
+| 03 | **SokeriSport** | Before training | Installable PWA, offline | `localStorage` | [site](https://erdalbirinci.github.io/SokeriSport/) · [repo](https://github.com/ErdalBirinci/SokeriSport) |
+| 04 | **SokeriPlate** | The fourth hour of a meal | React · IndexedDB · PWA | IndexedDB | [site](https://erdalbirinci.github.io/SokeriPlate/) · [repo](https://github.com/ErdalBirinci/SokeriPlate) |
+| 05 | **SokeriReport** | Before an appointment | Browser, no install | Memory, cleared with the tab | [site](https://erdalbirinci.github.io/SokeriReport/) · [repo](https://github.com/ErdalBirinci/SokeriReport) |
+| 06 | **SokeriQuest** | Learning the day in advance | Plain HTML/CSS/JS, offline | `localStorage` | [site](https://erdalbirinci.github.io/SokeriQuest/) · [repo](https://github.com/ErdalBirinci/SokeriQuest) |
+
+This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
+its own GitHub Pages address.
+
+## The page, section by section
+
+| Section | Anchor | What happens there | Component |
+| --- | --- | --- | --- |
+| Hero | `#top` | Headline, two calls to action, a three.js constellation of six nodes in the six project colours, and a counter row (`06 tools · 00 accounts · 00 servers · MIT`) | `Hero.tsx`, `HeroCanvas.tsx`, `scene/constellation.ts` |
+| Marquee | — | A continuous band of keywords (`Android Auto`, `Libre & Dexcom`, `No accounts`, `MIT licensed`…), hidden from assistive technology | `Marquee.tsx` |
+| 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free and MIT-licensed | `Mission.tsx` |
+| 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the six tools and points at the best fit | `ToolFinder.tsx`, `data/toolFinder.ts` |
+| 03 — The tools | `#projects` | Six project cards with a framed interface screenshot, an accent colour per tool, and a modal preview | `Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx` |
+| 04 — The spine | `#system` | A six-spoke SVG that draws itself as you scroll, a demo time-in-range chart you can drag, and a "where the data lives" matrix | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
+| 05 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
+| 06 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
+| Footer | — | The six links, the legal paragraph, the privacy notice link | `Footer.tsx` |
+
+Two details worth knowing if you touch the layout:
+
+- Section watermarks (`01`–`06`) are CSS `::after` content driven by `data-num`, positioned below the
+  fixed navigation bar through a single token: `--wm-top: calc(var(--nav-h) + var(--wm-gap))`. Change
+  `--nav-h` and both the bar height and every watermark offset follow.
+- The project modal is a native `<dialog>`, with gallery arrows, a counter, zoom on click, and Escape
+  handling that closes the zoom first and the dialog second.
+
+## Screenshots
+
+The matcher — three questions, six tools, no account:
+
+<p align="center">
+  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with four answer buttons." width="880">
+</p>
+
+The six cards, each with a screen of the real interface:
+
+<p align="center">
+  <img src="docs/screenshots/projects.png" alt="The projects grid: two cards side by side, SokeriPilot and SokeriExtension, each with a framed screenshot and a View interface button." width="880">
+</p>
+
+The preview dialog — screenshot gallery, features, storage note, and links out:
+
+<p align="center">
+  <img src="docs/screenshots/modal.png" alt="The SokeriPilot preview dialog: a screenshot gallery on the left, description and feature list on the right, and Try it, How it works, GitHub and Landing page buttons." width="880">
+</p>
+
+Mobile, 390 px wide (navigation collapses to the brand, the theme switch and one menu button):
+
+<p align="center">
+  <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: stacked headline, description, two buttons and the constellation below." width="320">
+</p>
+
+All four were captured from the deployed site with headless Chrome at 1440 px wide (mobile at 390 px,
+2× density) and live in [`docs/screenshots`](docs/screenshots).
+
+## Tech stack
+
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Framework | React 18.3 + TypeScript 5.6 | Components for the matcher, cards, modal and chart; types for the project data |
+| Build | Vite 5.4 | Fast dev server, small production bundle, GitHub Pages friendly |
+| 3D | three.js 0.160 | The hero constellation: instanced nodes, hover labels, click ripple |
+| Styling | One hand-written `src/index.css` (~2.6k lines) | Design tokens, light and dark themes, no CSS framework |
+| Routing | None | A single page with anchors; state lives in the URL hash for project links |
+| Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
+| Analytics | None | There is nothing to consent to |
+
+Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loaded as a separate
+~473 kB chunk (121 kB gzipped) on demand, and ~38 kB of CSS (8.5 kB gzipped).
+
+## Project structure
+
+```
+.
+├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── docs/screenshots/              # images used by this README
+├── index.html                     # single entry point
+├── public/
+│   ├── icon.svg                   # app icon
+│   ├── manifest.webmanifest       # PWA manifest (relative URLs)
+│   ├── privacy.html               # privacy, legal and accessibility notice
+│   ├── sw.js                      # offline shell, scoped to its own base path
+│   └── preview/                   # six interface screenshots used by the site
+├── src/
+│   ├── App.tsx                    # page composition, reveal observer, hash links
+│   ├── index.css                  # design system: tokens, layout, components, themes
+│   ├── main.tsx                   # mount + service worker registration
+│   ├── components/                # Nav, Hero, Marquee, Mission, ToolFinder, Projects,
+│   │                              # ProjectCard, ProjectModal, System, TIRChart,
+│   │                              # DataMatrix, Approach, Closing, Footer
+│   ├── data/
+│   │   ├── projects.ts            # the six tools: copy, links, accent colours, screenshots
+│   │   ├── toolFinder.ts          # three questions and their scoring weights
+│   │   └── contact.ts             # GitHub, LinkedIn, site, optional email
+│   ├── fonts/                     # Inter Tight (variable) and Instrument Serif italic
+│   ├── lib/useTheme.ts            # light/dark, remembered in localStorage
+│   └── scene/constellation.ts     # three.js scene for the hero
+├── package.json
+├── tsconfig.json
+└── vite.config.ts                 # base '/Sokeri/' in production builds
+```
+
+## Getting started
+
+Requires **Node 20 or newer** (the deploy workflow uses Node 20).
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5173
+```
+
+| Script | Does |
+| --- | --- |
+| `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
+| `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/Sokeri/` |
+| `npm run preview` | Serves the production build at `http://127.0.0.1:4173/Sokeri/` |
+
+Because the production base is a sub-path, a local check of the real build is:
+
+```bash
+npm run build
+npm run preview
+# then open http://127.0.0.1:4173/Sokeri/
+```
+
+Opening `dist/index.html` from the filesystem will not work: the assets are absolute under `/Sokeri/`.
+
+## Deployment
+
+`.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch):
+
+1. `actions/checkout` and `actions/setup-node` (Node 20, npm cache)
+2. `npm ci`
+3. `npm run build`
+4. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
+5. `actions/deploy-pages` into the `github-pages` environment
+
+The repository's Pages source is set to **GitHub Actions**, so nothing is committed to a `gh-pages`
+branch and `dist/` stays out of git.
+
+**Renaming the repository or using a custom domain.** `vite.config.ts` sets
+`base: mode === 'production' ? '/Sokeri/' : '/'`. For a different repository name, change that one
+string. For a custom domain served from the root, set it to `'/'` and add a `public/CNAME` file.
+
+## Editing the content
+
+Almost all copy lives in data files rather than components:
+
+- **`src/data/projects.ts`** — for each tool: name, index, discipline, platform, tagline, description,
+  three feature bullets, tags, accent colour, live/repo/try/docs links, where data is stored, what leaves
+  the device, and the preview screenshots (paths resolved through `import.meta.env.BASE_URL`).
+- **`src/data/toolFinder.ts`** — the three matcher questions, their options and the score each option
+  adds to each tool. `scoreAnswers` and `bestMatch` turn selections into a recommendation.
+- **`src/data/contact.ts`** — GitHub, LinkedIn and site links; `email` is empty on purpose, and a mailto
+  button only appears once an address is filled in.
+- **`public/preview/*.jpg`** — the screenshots shown inside the cards and the modal (976×610).
+
+Section headings, eyebrows and the principles list are inline in their components
+(`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.
+
+## Design system
+
+- **Tokens** in `:root` (`src/index.css`): `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--teal`,
+  `--violet`, `--gradient-accent`, `--ease`, `--shell`, plus the navigation tokens `--nav-h`,
+  `--wm-gap`, `--wm-top`.
+- **Type:** Inter Tight (variable, 400–700) for everything; Instrument Serif italic for the accented
+  words in headings. Both are self-hosted with `font-display: swap`.
+- **Themes:** light by default. The dark theme is applied with `data-theme="dark"` on `<html>` and the
+  choice is stored in `localStorage` under `sokeri-theme`.
+- **Motion:** one reveal observer for sections, a scroll-drawn spine, a hero counter, a pointer parallax
+  on cards, and a view-transition theme switch. All of it is skipped when the visitor's system asks for
+  reduced motion.
+- **Responsive breakpoints:** 960 px (navigation collapses), 760 px (grids stack, watermarks shrink),
+  with fluid `clamp()` type between them.
+
+## Privacy and compliance
+
+The site is built to make a consent banner unnecessary rather than to fake one:
+
+- No cookies, no analytics, no tag manager, no advertising, no social embeds, no tracking pixels.
+- No third-party requests at all. Fonts are self-hosted; images, scripts and styles come from the same
+  origin. There is no font CDN and no external widget.
+- The only stored value is `sokeri-theme` in `localStorage` (the light/dark choice), which is strictly
+  functional and never leaves the browser.
+- Hosting is GitHub Pages, which keeps technical request logs as the hosting provider; that, the legal
+  basis, the EU/EEA transfer position, GDPR rights and the complaint route are written out in
+  [`public/privacy.html`](public/privacy.html) (live at `/privacy.html`).
+- The six tools are described as not medical devices and not dosing calculators; the site makes no
+  diagnostic, preventive or therapeutic claim.
+
+<p align="center">
+  <img src="docs/screenshots/privacy.png" alt="The privacy, legal and accessibility notice: a summary card stating that the site sets no cookies and runs no analytics, followed by a numbered section on who is responsible." width="720">
+</p>
+
+If you add a feature that touches personal data — a form, a newsletter, statistics — update
+`public/privacy.html` first and bump the date at the top.
+
+## Accessibility
+
+Target: **WCAG 2.2 AA**.
+
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1`, ordered headings, a skip link.
+- Visible focus rings everywhere; the modal is keyboard operable with Escape and arrow keys.
+- Contrast measured at 17.8:1 for body text, 5.6:1 for secondary text and 4.6:1 for links on the page
+  background in the light theme.
+- `prefers-reduced-motion` disables the reveal animations, the scroll-drawn spine, the hero counter and
+  the canvas motion.
+- Screenshots carry alternative text, and the decorative marquee is hidden from assistive technology.
+- The theme defaults to light and needs no stored value, so a fresh visit never depends on a previous
+  choice.
+
+Known gaps: the main page is a client-rendered React app, so it needs JavaScript to draw at all (the
+privacy notice at `/privacy.html` is plain HTML and works without it, including the "skip to content"
+route for a screen reader). The notice page uses the system font stack, the animated hero is decorative,
+and nothing has been tested with a real screen reader yet — reports are welcome as issues.
+
+## Browser support
+
+Current evergreen browsers (Chrome, Edge, Firefox, Safari, and their mobile versions). The site uses
+`color-mix()`, `clamp()`, CSS nesting-free custom properties, `<dialog>`, `IntersectionObserver` and
+`ViewTransition` where available. The hero illustration needs WebGL; without it the rest of the page is
+unaffected.
+
+## Licence
+
+MIT, like the six tools themselves. Fork it, translate it, change the copy for your own projects.
+Translations of the site or of any tool are explicitly welcome — see
+[`src/data/contact.ts`](src/data/contact.ts) for the contact links.
