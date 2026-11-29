@@ -39,7 +39,9 @@ export default function Footer() {
         <div className="footer__meta">
           <span>© {new Date().getFullYear()} Sokeri Six</span>
           <span>Built in Espoo, Finland</span>
-          <span>MIT-licensed</span>
+          <a href="https://github.com/ErdalBirinci/Sokeri/blob/main/LICENSE" target="_blank" rel="noreferrer">
+            MIT-licensed
+          </a>
           <a href="./privacy.html">Privacy &amp; accessibility</a>
         </div>
       </div>
