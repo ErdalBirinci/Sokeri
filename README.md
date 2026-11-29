@@ -87,6 +87,15 @@ Two details worth knowing if you touch the layout:
 
 ## Screenshots
 
+A twelve-second tour of the home page, from the hero to the six cards
+([`docs/media/tour.mp4`](docs/media/tour.mp4), 280 kB):
+
+<p align="center">
+  <a href="docs/media/tour.mp4">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Six tools for type 1. Not one of them phones home, with the constellation of six nodes on the right and the counters 06 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+  </a>
+</p>
+
 The matcher — three questions, six tools, no account:
 
 <p align="center">
@@ -112,7 +121,8 @@ Mobile, 390 px wide (navigation collapses to the brand, the theme switch and one
 </p>
 
 All four were captured from the deployed site with headless Chrome at 1440 px wide (mobile at 390 px,
-2× density) and live in [`docs/screenshots`](docs/screenshots).
+2× density) and live in [`docs/screenshots`](docs/screenshots). The clip was recorded from the same
+site with Playwright at 1280×800 and encoded with ffmpeg; click the still to play it.
 
 ## Tech stack
 
@@ -135,6 +145,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 .
 ├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
 ├── docs/screenshots/              # images used by this README
+├── docs/media/                    # the tour clip and its poster frame
 ├── index.html                     # single entry point
 ├── public/
 │   ├── icon.svg                   # app icon
