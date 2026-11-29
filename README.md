@@ -212,8 +212,9 @@ Almost all copy lives in data files rather than components:
   the device, and the preview screenshots (paths resolved through `import.meta.env.BASE_URL`).
 - **`src/data/toolFinder.ts`** — the three matcher questions, their options and the score each option
   adds to each tool. `scoreAnswers` and `bestMatch` turn selections into a recommendation.
-- **`src/data/contact.ts`** — GitHub, LinkedIn and site links; `email` is empty on purpose, and a mailto
-  button only appears once an address is filled in.
+- **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
+  button in the closing section; emptying the field hides that button again, and the privacy notice points
+  at the same address.
 - **`public/preview/*.jpg`** — the screenshots shown inside the cards and the modal (976×610).
 
 Section headings, eyebrows and the principles list are inline in their components
