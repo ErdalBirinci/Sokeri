@@ -284,6 +284,7 @@ unaffected.
 
 ## Licence
 
-MIT, like the six tools themselves. Fork it, translate it, change the copy for your own projects.
-Translations of the site or of any tool are explicitly welcome — see
-[`src/data/contact.ts`](src/data/contact.ts) for the contact links.
+Released under the [MIT licence](LICENSE), like the six tools themselves: use it, fork it, translate it,
+change the copy for your own projects, with the copyright notice kept in copies. Translations of the site
+or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts) for the contact
+links.
