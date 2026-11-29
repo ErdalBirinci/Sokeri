@@ -1,6 +1,6 @@
 node_modules/
 dist/
-screenshots/
+/screenshots/
 .freebuff/
 *.log
 .DS_Store
