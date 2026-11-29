@@ -1,6 +1,16 @@
-const CACHE = 'sokeri-six-v2'
+const CACHE = 'sokeri-six-v3'
 const BASE = self.registration.scope
 const SHELL = [BASE, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`]
+
+// Navigations are network-first so a returning visitor always sees the current HTML;
+// the cache is only a fallback offline. Each page is stored under its own path, so a
+// visit to privacy.html cannot overwrite the cached home page.
+const pageKey = (request) => {
+  const url = new URL(request.url)
+  url.search = ''
+  url.hash = ''
+  return url.href
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()))
@@ -23,11 +33,16 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put(BASE, copy))
+          if (response.ok) {
+            const copy = response.clone()
+            caches.open(CACHE).then((cache) => cache.put(pageKey(request), copy))
+          }
           return response
         })
-        .catch(() => caches.match(BASE)),
+        .catch(async () => {
+          const cache = await caches.open(CACHE)
+          return (await cache.match(pageKey(request))) || (await cache.match(BASE)) || Response.error()
+        }),
     )
 
     return
