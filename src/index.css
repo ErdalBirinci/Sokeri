@@ -2,6 +2,23 @@
    Sokeri Six — design system (light)
    ============================================================ */
 
+/* Self-hosted so the page makes no third-party requests (no font CDN). */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/inter-tight.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/instrument-serif-italic.woff2') format('woff2');
+}
+
 :root {
   --bg: #f7f6f2;
   --surface: #ffffff;
@@ -51,6 +68,25 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 h1,
@@ -1209,6 +1245,20 @@ em {
   font-size: 12.5px;
   color: var(--muted-dim);
   text-align: right;
+}
+
+.footer__meta a {
+  display: inline-block;
+  padding-block: 3px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer__meta a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .footer__legal {

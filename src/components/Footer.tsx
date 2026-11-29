@@ -40,6 +40,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} Sokeri Six</span>
           <span>Built in Espoo, Finland</span>
           <span>MIT-licensed</span>
+          <a href="./privacy.html">Privacy &amp; accessibility</a>
         </div>
       </div>
 
@@ -47,7 +48,9 @@ export default function Footer() {
         <p>
           The six projects are personal, independent and educational. None of them is a medical device or
           a dosing calculator, and nothing on this site is medical advice. Always follow the plan from your
-          diabetes team; in an emergency, contact your local emergency number.
+          diabetes team; in an emergency, contact your local emergency number. This site sets no cookies,
+          runs no analytics and loads nothing from third parties; the privacy notice explains what the
+          hosting provider logs, your rights under the GDPR, and how to reach the publisher.
         </p>
       </div>
     </footer>

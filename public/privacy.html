@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy, legal and accessibility — Sokeri Six</title>
+    <meta
+      name="description"
+      content="How this site handles data: no cookies, no analytics, self-hosted fonts, hosting logs, your rights under the GDPR, and the accessibility and medical-device position of the six tools."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        max-width: 60ch;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      .updated {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      h2 {
+        margin: 44px 0 12px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      h3 {
+        margin: 24px 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        max-width: 66ch;
+      }
+
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      a {
+        color: var(--teal);
+        text-underline-offset: 2px;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .summary {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+
+      .summary p {
+        margin: 0;
+      }
+
+      .summary p + p {
+        margin-top: 8px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 12px;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer.doc {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+            <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+          </svg>
+          Sokeri Six
+        </a>
+        <a class="back" href="./">← Back to the site</a>
+      </div>
+
+      <main id="main">
+        <h1>Privacy, legal and accessibility</h1>
+        <p class="lede">
+          This page explains what happens to your data when you open this site, what it deliberately does
+          not do, and where the six tools stand under European rules.
+        </p>
+        <p class="updated">Last updated: 29 November 2026 · Applies to this website only.</p>
+
+        <div class="summary">
+          <p><strong>In one paragraph:</strong> this site sets no cookies, runs no analytics or advertising, and loads nothing from third parties. The only data involved is the technical log kept by the hosting provider, and one browser preference for the light/dark switch. The six tools run on your own device; nothing you enter in them reaches this site.</p>
+        </div>
+
+        <h2>1. Who is responsible</h2>
+        <p>
+          The controller for this website is <strong>Erdal Birinci</strong>, Espoo, Finland. You can reach
+          the publisher through the public repository at
+          <a href="https://github.com/ErdalBirinci/Sokeri/issues" target="_blank" rel="noreferrer">github.com/ErdalBirinci/Sokeri</a>
+          or through the profile at
+          <a href="https://github.com/ErdalBirinci" target="_blank" rel="noreferrer">github.com/ErdalBirinci</a>.
+        </p>
+        <p class="note">
+          A data protection officer is not appointed, because the processing here does not meet the
+          conditions in Article 37 GDPR: no large-scale monitoring and no processing of special categories
+          of data by this website.
+        </p>
+
+        <h2>2. What this site does not do</h2>
+        <ul>
+          <li>No cookies are set — not for statistics, not for preferences server-side, not for anything else.</li>
+          <li>No analytics, tag manager, heat-map, A/B testing or advertising script is loaded.</li>
+          <li>No tracking pixels, social plug-ins, embedded videos or comment systems.</li>
+          <li>No user accounts, newsletters, contact forms or uploads.</li>
+          <li>No profiling and no automated decision-making.</li>
+        </ul>
+        <p class="note">
+          Because nothing optional is stored and nothing is tracked, there is no consent banner. A banner
+          would be asking permission for processing that does not happen.
+        </p>
+
+        <h2>3. What is processed when you open the page</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">Why</th>
+              <th scope="col">Legal basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Technical request data (IP address, requested URL, time, user agent) in the hosting provider's logs</td>
+              <td>Delivering the page and keeping the service secure and available</td>
+              <td>Art. 6(1)(f) GDPR — legitimate interest in a working, secure website</td>
+            </tr>
+            <tr>
+              <td>The entry <code>sokeri-theme</code> in your browser's local storage (the value light or dark)</td>
+              <td>Remembering your colour-scheme choice between visits</td>
+              <td>Strictly necessary for the feature you asked for; no consent required under Art. 5(3) ePrivacy Directive</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          The theme entry stays in your browser, is never sent anywhere, and can be removed at any time by
+          clearing site data for this domain. Without it the site simply opens in the light theme.
+        </p>
+
+        <h2>4. Hosting and transfers outside the EU/EEA</h2>
+        <p>
+          This site is static and hosted on <strong>GitHub Pages</strong>, a service of GitHub, Inc. (a
+          Microsoft company) in the United States. GitHub receives the technical request data described
+          above, and its servers may be located outside the EU/EEA. GitHub acts as a processor for the
+          hosting service; its handling of this data, and the safeguards it applies to transfers out of the
+          EU/EEA, are described in the
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noreferrer">GitHub Privacy Statement</a>.
+          Retention of those logs is set by GitHub, not by this site.
+        </p>
+        <p>
+          Fonts, images, styles and scripts are served from this same domain. No font CDN, no content
+          delivery network and no third-party request is involved, so no other company receives your IP
+          address when you read this page.
+        </p>
+
+        <h2>5. The six tools</h2>
+        <p>
+          SokeriPilot, SokeriExtension, SokeriSport, SokeriPlate, SokeriReport and SokeriQuest are separate
+          applications on their own addresses. They run on your device: readings, meals, plans and reports
+          are kept in your browser storage, your phone or a server you configure yourself. This website
+          never receives them, and there is no account, no telemetry and no sync.
+        </p>
+        <p>
+          Each tool has its own notice, because a few of them talk to a service you choose — your sensor
+          provider or your own Nightscout server. Follow the links from that tool's page. Once you leave
+          this site, the privacy notice of the site you open applies.
+        </p>
+
+        <h2>6. Your rights</h2>
+        <p>Under the GDPR you have the right to:</p>
+        <ul>
+          <li>ask what personal data is processed about you and receive a copy (Art. 15);</li>
+          <li>have inaccurate data corrected (Art. 16);</li>
+          <li>have data erased (Art. 17) and processing restricted (Art. 18);</li>
+          <li>object to processing based on legitimate interest (Art. 21);</li>
+          <li>receive your data in a portable format (Art. 20);</li>
+          <li>not be subject to a decision based solely on automated processing (Art. 22).</li>
+        </ul>
+        <p>
+          In practice this site holds no personal data of its own, so a request will usually be answered by
+          explaining what the hosting provider logs — but the rights apply and you can exercise them through
+          the contact above.
+        </p>
+        <p>
+          You also have the right to lodge a complaint with a supervisory authority. In Finland that is the
+          <a href="https://tietosuoja.fi/en" target="_blank" rel="noreferrer">Office of the Data Protection Ombudsman</a>;
+          you may also complain to the authority in your own EU/EEA country.
+        </p>
+
+        <h2>7. Children</h2>
+        <p>
+          The site is written for adults managing type 1 diabetes and for the people around them. It
+          collects no personal data from anyone, including children, so no age assurance is needed. A young
+          reader using the tools should still do so with the adult who helps with their diabetes care.
+        </p>
+
+        <h2>8. Accessibility</h2>
+        <p>
+          The site aims at <strong>WCAG 2.2 level AA</strong>. What is in place: semantic landmarks and a
+          skip link, visible keyboard focus everywhere, text contrast at or above AA in both themes, a
+          keyboard-operable preview dialog with a visible close control, alternative text on screenshots,
+          respect for <code>prefers-reduced-motion</code> (the animated hero and the scroll effects stop
+          when your system asks for less motion), and a light theme that works without JavaScript.
+        </p>
+        <p class="note">
+          Known limitations: the hero illustration is a decorative WebGL canvas and carries no information
+          that is not also in the text; a few decorative watermark numbers are read as plain text by some
+          screen readers. If something blocks you, report it in the repository and it will be fixed.
+        </p>
+
+        <h2>9. Health information and medical devices</h2>
+        <p>
+          This is an informational website about personal, independent, educational projects. None of the
+          six tools is a medical device within the meaning of Regulation (EU) 2017/745 (MDR): none carries
+          CE marking, none is intended to diagnose, prevent, monitor, predict, treat or alleviate a disease,
+          and none gives dosing advice. Nothing on this site is medical advice or a substitute for your
+          diabetes team. In an emergency, contact your local emergency number.
+        </p>
+        <p>
+          The tools are free and MIT-licensed. There is no payment, no subscription and no contract, so
+          consumer distance-selling rules and withdrawal rights do not come into play.
+        </p>
+
+        <h2>10. Other EU rules, briefly</h2>
+        <ul>
+          <li>
+            <strong>Digital Services Act:</strong> this is a static site with no user-generated content,
+            hosting of third-party material, advertising or recommender system, so the platform duties do
+            not apply. A contact channel is offered above anyway.
+          </li>
+          <li>
+            <strong>European Accessibility Act:</strong> the site is not one of the services listed in
+            Directive (EU) 2019/882; the WCAG work in section 8 is done as good practice, not to satisfy a
+            statutory duty.
+          </li>
+          <li>
+            <strong>AI Act:</strong> no AI system is used on this site — no generated text, images or
+            recommendations.
+          </li>
+          <li>
+            <strong>ePrivacy Directive:</strong> no cookies and no tracking, so no consent is collected and
+            none is needed.
+          </li>
+        </ul>
+
+        <h2>11. Changes to this notice</h2>
+        <p>
+          If the site starts doing something new — a contact form, a newsletter, a statistics tool — this
+          page will say so before that feature goes live, and the date at the top will change. The current
+          version is the one you are reading.
+        </p>
+
+        <footer class="doc">
+          <p>
+            Sokeri Six · Publisher: Erdal Birinci, Espoo, Finland · Content licensed MIT ·
+            <a href="./">Back to the site</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
