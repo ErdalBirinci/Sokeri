@@ -163,7 +163,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 
 ## Getting started
 
-Requires **Node 20 or newer** (the deploy workflow uses Node 20).
+Requires **Node 20 or newer** (the deploy workflow uses Node 24).
 
 ```bash
 npm install
@@ -175,6 +175,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
 | `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/Sokeri/` |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/Sokeri/` |
+| `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
 
@@ -190,11 +191,15 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 
 `.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch):
 
-1. `actions/checkout` and `actions/setup-node` (Node 20, npm cache)
+1. `actions/checkout` and `actions/setup-node` (Node 24, npm cache)
 2. `npm ci`
 3. `npm run build`
 4. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
 5. `actions/deploy-pages` into the `github-pages` environment
+
+`.github/workflows/checks.yml` runs `npm run e2e` on every push and pull request: the service worker
+decides what a returning visitor is served offline, so its cache rules (`sw.js`) are checked in a real
+browser rather than by reading the file.
 
 The repository's Pages source is set to **GitHub Actions**, so nothing is committed to a `gh-pages`
 branch and `dist/` stays out of git.
