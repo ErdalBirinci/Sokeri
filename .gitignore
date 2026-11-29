@@ -1,6 +1,8 @@
 node_modules/
 dist/
 /screenshots/
+test-results/
+playwright-report/
 .freebuff/
 *.log
 .DS_Store
