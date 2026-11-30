@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
  * and AA rules on both published pages and fails on the two severities that
  * mean a person is blocked, not merely inconvenienced.
  */
-// Relative to the /Sokeri/ base path the preview server publishes under.
+// Relative to the /SokeriLabs/ base path the preview server publishes under.
 const pages = ['./', './disclaimer.html', './privacy.html'];
 
 for (const path of pages) {

@@ -11,7 +11,7 @@ import { expect, test } from '@playwright/test';
  */
 
 const CACHE_PREFIX = 'sokeri-labs-';
-const BASE_PATH = '/Sokeri/';
+const BASE_PATH = '/SokeriLabs/';
 
 /** This site's shell cache entries, as { path, search }. */
 function readCache(page) {

@@ -56,10 +56,10 @@ function serviceWorkerCacheVersion(): Plugin {
   }
 }
 
-// GitHub Pages serves this project from /Sokeri/, so the built asset URLs need
+// GitHub Pages serves this project from /SokeriLabs/, so the built asset URLs need
 // that prefix. The dev server stays at the root.
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/Sokeri/' : '/',
+  base: mode === 'production' ? '/SokeriLabs/' : '/',
   plugins: [react(), serviceWorkerCacheVersion()],
   server: {
     host: '127.0.0.1',

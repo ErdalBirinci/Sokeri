@@ -6,8 +6,8 @@ The marketing site for six independent, free, MIT-licensed tools: an Android Aut
 extension, an exercise planner, a meal memory, a clinic report and a day you can replay. One long page,
 built as a static site, with no accounts, no analytics and no backend.
 
-- **Live site:** https://erdalbirinci.github.io/Sokeri/
-- **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/Sokeri/privacy.html
+- **Live site:** https://erdalbirinci.github.io/SokeriLabs/
+- **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/SokeriLabs/privacy.html
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
@@ -169,7 +169,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 │   └── scene/constellation.ts     # three.js scene for the hero
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts                 # base '/Sokeri/' in production builds
+└── vite.config.ts                 # base '/SokeriLabs/' in production builds
 ```
 
 ## Getting started
@@ -184,8 +184,8 @@ npm run dev        # http://127.0.0.1:5173
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
-| `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/Sokeri/` |
-| `npm run preview` | Serves the production build at `http://127.0.0.1:4173/Sokeri/` |
+| `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/SokeriLabs/` |
+| `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
 Because the production base is a sub-path, a local check of the real build is:
@@ -193,10 +193,10 @@ Because the production base is a sub-path, a local check of the real build is:
 ```bash
 npm run build
 npm run preview
-# then open http://127.0.0.1:4173/Sokeri/
+# then open http://127.0.0.1:4173/SokeriLabs/
 ```
 
-Opening `dist/index.html` from the filesystem will not work: the assets are absolute under `/Sokeri/`.
+Opening `dist/index.html` from the filesystem will not work: the assets are absolute under `/SokeriLabs/`.
 
 ## Deployment
 
@@ -227,7 +227,7 @@ Monday, so a renamed repository or a site that stops answering is noticed withou
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
-- uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main
+- uses: ErdalBirinci/SokeriLabs/.github/actions/doc-links@main
   with:
     dir: dist
     base: /SokeriSport/
@@ -242,7 +242,7 @@ The repository's Pages source is set to **GitHub Actions**, so nothing is commit
 branch and `dist/` stays out of git.
 
 **Renaming the repository or using a custom domain.** `vite.config.ts` sets
-`base: mode === 'production' ? '/Sokeri/' : '/'`. For a different repository name, change that one
+`base: mode === 'production' ? '/SokeriLabs/' : '/'`. For a different repository name, change that one
 string. For a custom domain served from the root, set it to `'/'` and add a `public/CNAME` file.
 
 ## Editing the content
