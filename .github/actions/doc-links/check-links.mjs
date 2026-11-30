@@ -25,13 +25,20 @@ const ignored = new Set(option('ignore', '').split(',').filter(Boolean))
 
 const asPosix = (path) => path.split('\\').join('/')
 
+const SKIP_DIRECTORIES = new Set(['node_modules', 'dist-ssr', 'test-results', 'playwright-report'])
+
+// A repository can be checked in place when it has no build step (a static
+// site published from its own root), so the walk skips what a visitor can never
+// request: hidden directories (.git, .github), dependencies and build caches.
 async function listFiles(root) {
   const entries = await readdir(root, { withFileTypes: true })
   const nested = await Promise.all(
-    entries.map((entry) => {
-      const path = join(root, entry.name)
-      return entry.isDirectory() ? listFiles(path) : Promise.resolve([path])
-    }),
+    entries
+      .filter((entry) => !SKIP_DIRECTORIES.has(entry.name) && !entry.name.startsWith('.'))
+      .map((entry) => {
+        const path = join(root, entry.name)
+        return entry.isDirectory() ? listFiles(path) : Promise.resolve([path])
+      }),
   )
   return nested.flat()
 }
@@ -85,7 +92,16 @@ if (external) {
     const text = await readFile(file, 'utf8')
     for (const match of text.matchAll(/https?:\/\/[^\s"'`)\\<>]+/g)) {
       const url = match[0].replace(/[.,;]+$/, '')
-      if (!ignored.has(url) && !ignored.has(new URL(url).origin)) remote.add(url)
+      // The scan is textual, so it also finds template literals and comments
+      // (`http://localhost:${port}`). Those are not links: skip what does not
+      // parse instead of failing the whole check.
+      let parsed
+      try {
+        parsed = new URL(url)
+      } catch {
+        continue
+      }
+      if (!ignored.has(url) && !ignored.has(parsed.origin)) remote.add(url)
     }
   }
 }
