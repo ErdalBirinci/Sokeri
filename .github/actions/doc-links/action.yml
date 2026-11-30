@@ -13,10 +13,6 @@ inputs:
     description: The path prefix the site is published under.
     required: false
     default: /Sokeri/
-  external:
-    description: Check external URLs too, not just internal paths.
-    required: false
-    default: "true"
   ignore:
     description: >-
       Comma-separated URLs or origins to skip. A bundled dependency carries
@@ -34,5 +30,4 @@ runs:
         node "${{ github.action_path }}/check-links.mjs"
         --dir "${{ inputs.dir }}"
         --base "${{ inputs.base }}"
-        --external "${{ inputs.external }}"
         --ignore "${{ inputs.ignore }}"
