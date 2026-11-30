@@ -11,6 +11,8 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "check:budget": "node scripts/check-budget.mjs",
+    "check:icons": "node scripts/check-icons.mjs",
+    "check:status": "node scripts/check-status.mjs",
     "check:screenshots": "node scripts/check-screenshots.mjs",
     "screenshots:accept": "node scripts/check-screenshots.mjs --write",
     "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"

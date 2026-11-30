@@ -193,6 +193,8 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/SokeriLabs/` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
+| `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
+| `npm run check:status` | Asks the six published sites for `status.json` and checks the version chips' source
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
@@ -231,7 +233,8 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
 external URLs (including the six tools' sites and repositories) against the network. It also runs every
-Monday, so a renamed repository or a site that stops answering is noticed without a push. The checker
+Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
+also fetches each tool's `status.json`, because a missing version chip is otherwise silent. The checker
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
@@ -268,6 +271,8 @@ Almost all copy lives in data files rather than components:
 - **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal (976×610).
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
   with `npm run build:og`.
+- **`public/icon.svg` and the PNG icons** — the mark, and the sizes iOS and Android ask for;
+  `npm run build:icons` redraws the PNGs from the same geometry rather than from a separate file.
 
 Section headings, eyebrows and the principles list are inline in their components
 (`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.

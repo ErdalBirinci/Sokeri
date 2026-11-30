@@ -9,9 +9,11 @@
  * of each image. This script fails when the site no longer matches, so "the
  * screenshots are current" is a check rather than a memory.
  *
- * The recorded hash covers the page's own sources, not dist: a Windows checkout
- * writes CRLF into the copied HTML, so a build hash is not the same on two
- * machines and could never be recorded once for every contributor.
+ * The recorded hash covers what the page renders, not every published byte: the
+ * favicon set, the manifest and the social card can change without moving a
+ * pixel, and demanding a re-capture for them would train everyone to accept
+ * without looking. It is also not a dist hash: a Windows checkout writes CRLF
+ * into the copied HTML, so that could never be recorded once for everyone.
  *
  * After re-capturing the images, run `npm run screenshots:accept`.
  */
@@ -19,8 +21,10 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
-// Everything that decides what the page renders.
-const SOURCES = ['index.html', 'public', 'src']
+// Everything that decides what the page renders: components, styles, data and
+// fonts under src/, the entry HTML, the preview images drawn in the cards, and
+// the two plain-HTML legal pages the README captures.
+const SOURCES = ['index.html', 'src', 'public/preview', 'public/privacy.html', 'public/disclaimer.html']
 const SHOTS = 'docs/screenshots'
 const MANIFEST = join(SHOTS, 'source.json')
 const README = 'README.md'
