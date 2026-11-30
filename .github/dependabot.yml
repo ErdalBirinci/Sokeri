@@ -7,6 +7,11 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
+      # Vite and its React plugin have to move together: each major's peer
+      # range excludes the other's previous major (Vite 8 ↔ plugin 6), so
+      # splitting them produces two pull requests that cannot install.
+      vite:
+        patterns: ["vite", "@vitejs/plugin-react"]
       npm:
         patterns: ["*"]
         update-types: ["minor", "patch"]

@@ -180,7 +180,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 
 ## Getting started
 
-Requires **Node 20 or newer** (the deploy workflow uses Node 24).
+Requires **Node 20.19+ or 22.12+** (Vite 8's floor; the deploy workflow uses Node 24).
 
 ```bash
 npm install
