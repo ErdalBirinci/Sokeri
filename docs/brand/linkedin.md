@@ -67,6 +67,7 @@ Measured on the text as written above, without the surrounding code fence:
 
 ## Other fields
 
+- **Page:** `https://www.linkedin.com/company/sokerilabs`
 - **Website:** `https://erdalbirinci.github.io/SokeriLabs/`
 - **Industry:** Software Development
 - **Company size:** 1 employee (it is one person; LinkedIn has no "solo" option)

@@ -61,6 +61,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Every favicon, Apple touch icon and manifest icon is declared as a
+      # string; this proves each one exists at the size it claims.
+      - name: Icon set is complete
+        run: npm run check:icons
+
       - name: Weight budget
         run: npm run check:budget
 

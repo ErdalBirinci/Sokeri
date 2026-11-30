@@ -12,12 +12,17 @@ const DIST = 'dist'
 const KIB = 1024
 
 const BUDGET = {
-  total: 1200 * KIB,
+  // Raised from 1200 KiB when the PNG icon set (Apple touch, legacy favicon,
+  // Android and maskable) was added: those files are 45 KiB of the total and
+  // are cached once rather than per visit. The headroom this leaves is for
+  // screenshot and copy changes, not for a new dependency.
+  total: 1250 * KIB,
   scripts: 780 * KIB,
   asset: 512 * KIB,
   preview: 60 * KIB,
   previews: 340 * KIB,
   social: 300 * KIB,
+  icon: 32 * KIB,
 }
 
 async function listFiles(dir) {
@@ -47,6 +52,7 @@ const kib = (bytes) => `${(bytes / KIB).toFixed(1)} KiB`
 const scripts = measured.filter((file) => ['.js', '.css'].includes(extname(file.path)))
 const previews = measured.filter((file) => file.path.startsWith('preview/'))
 const social = measured.filter((file) => file.path === 'og.jpg')
+const icons = measured.filter((file) => /^(?:apple-touch-icon|favicon-32|icon-[\w-]+)\.png$/.test(file.path))
 
 const failures = []
 const check = (label, bytes, limit) => {
@@ -69,6 +75,7 @@ for (const file of measured) {
 }
 for (const file of previews) check(file.path, file.bytes, BUDGET.preview)
 for (const file of social) check(file.path, file.bytes, BUDGET.social)
+for (const file of icons) check(file.path, file.bytes, BUDGET.icon)
 
 if (failures.length) {
   console.error('\nBudget exceeded:')

@@ -2,11 +2,27 @@
   "name": "Sokeri Labs — six tools for type 1 diabetes",
   "short_name": "Sokeri Labs",
   "description": "Six independent tools for type 1 diabetes. No accounts, no servers, nothing uploaded.",
+  "id": "./",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f7f6f2",
   "theme_color": "#f7f6f2",
+  "categories": ["health", "education"],
+  "shortcuts": [
+    {
+      "name": "Find your tool",
+      "short_name": "Find",
+      "url": "./#finder"
+    },
+    {
+      "name": "See the six tools",
+      "short_name": "Tools",
+      "url": "./#projects"
+    }
+  ],
   "icons": [
     {
       "src": "icon.svg",
