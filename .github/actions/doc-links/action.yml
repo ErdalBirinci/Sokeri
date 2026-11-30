@@ -17,6 +17,13 @@ inputs:
     description: Check external URLs too, not just internal paths.
     required: false
     default: "true"
+  ignore:
+    description: >-
+      Comma-separated URLs or origins to skip. A bundled dependency carries
+      its own licence and homepage URLs; those are not links the project
+      publishes, and a rate-limited 503 from them should not fail a build.
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -28,3 +35,4 @@ runs:
         --dir "${{ inputs.dir }}"
         --base "${{ inputs.base }}"
         --external "${{ inputs.external }}"
+        --ignore "${{ inputs.ignore }}"
