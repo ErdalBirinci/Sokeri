@@ -101,6 +101,10 @@ if (external) {
       } catch {
         continue
       }
+      // Example strings in a bundle ("https://a@b", an e-mail address used in a
+      // test) parse as URLs but no visitor can click them: a public hostname
+      // has a dot in it.
+      if (!parsed.hostname.includes('.')) continue
       if (!ignored.has(url) && !ignored.has(parsed.origin)) remote.add(url)
     }
   }
@@ -128,9 +132,11 @@ for (const [pathname, pages] of internal) {
 }
 
 // A runner is a datacenter address, and some hosts answer it with a wall rather
-// than a page: a 403 or a 429 says nothing about whether the link works for a
-// person. Those are reported and not failed; 404 and 410 are real.
-const BLOCKED_BY_HOST = new Set([401, 403, 405, 429])
+// than a page: a 403, a 429 or a 503 from a rate limiter says nothing about
+// whether the link works for a person. Those are reported and not failed; a
+// 404 or a 410 is the server saying the page is gone, and that is a failure.
+const BLOCKED_BY_HOST = new Set([401, 403, 405, 408, 429])
+const transient = (status) => status >= 500
 
 async function reachable(url) {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
@@ -142,7 +148,7 @@ async function reachable(url) {
       })
       await response.body?.cancel()
       if (response.status < 400) return null
-      if (BLOCKED_BY_HOST.has(response.status)) {
+      if (BLOCKED_BY_HOST.has(response.status) || transient(response.status)) {
         return { warning: `${url} answered ${response.status} to an automated client, so it was not verified` }
       }
       if (attempt === 2) return { failure: `${url} answered ${response.status}` }
