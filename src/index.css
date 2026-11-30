@@ -797,6 +797,18 @@ em {
   transform: translateZ(24px);
 }
 
+.card__version {
+  margin-left: 9px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
+}
+
 .card__head {
   display: flex;
   align-items: center;

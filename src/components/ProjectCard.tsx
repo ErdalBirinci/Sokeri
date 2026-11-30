@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import type { Project } from '../data/projects'
 
@@ -11,6 +11,23 @@ type Props = {
 
 export default function ProjectCard({ project, focused, onOpen, onHover }: Props) {
   const card = useRef<HTMLElement>(null)
+
+  // The hub is the only page that knows all six tools, so it asks each one's own
+  // status.json what is deployed. A missing or unreadable file simply means no
+  // chip: the card must never depend on another repository being reachable.
+  const [version, setVersion] = useState<string | null>(null)
+  useEffect(() => {
+    let cancelled = false
+    fetch(`${project.live}status.json`, { cache: 'no-cache' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((status) => {
+        if (!cancelled && typeof status?.version === 'string') setVersion(status.version)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [project.live])
 
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const element = card.current
@@ -76,7 +93,10 @@ export default function ProjectCard({ project, focused, onOpen, onHover }: Props
       <div className="card__body">
         <header className="card__head">
           <span className="card__index">{project.index}</span>
-          <span className="card__discipline">{project.discipline}</span>
+          <span className="card__discipline">
+            {project.discipline}
+            {version ? <span className="card__version">v{version}</span> : null}
+          </span>
         </header>
 
         <h3 className="card__title">{project.name}</h3>

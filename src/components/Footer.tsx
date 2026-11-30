@@ -42,6 +42,7 @@ export default function Footer() {
           <a href="https://github.com/ErdalBirinci/Sokeri/blob/main/LICENSE" target="_blank" rel="noreferrer">
             MIT-licensed
           </a>
+          <a href="./disclaimer.html">Disclaimer</a>
           <a href="./privacy.html">Privacy &amp; accessibility</a>
         </div>
       </div>
