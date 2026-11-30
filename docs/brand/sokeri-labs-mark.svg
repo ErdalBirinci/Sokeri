@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sokeri Labs">
+  <title>Sokeri Labs</title>
+  <!-- The sugar ring: six closed sides, one for each tool. Nothing leaves the device. -->
+  <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="#0C0E14" stroke-width="4" stroke-linejoin="round" />
+  <!-- The person the six tools are built around. -->
+  <circle cx="32" cy="32" r="6.5" fill="#0B7F6B" />
+</svg>
