@@ -56,7 +56,7 @@ export default function Nav() {
               <circle cx="16" cy="16" r="2.2" fill="currentColor" />
             </svg>
           </span>
-          <span className="brand__word">Sokeri</span>
+          <span className="brand__word">Sokeri</span>{' '}
           <span className="brand__badge">Six</span>
         </a>
 

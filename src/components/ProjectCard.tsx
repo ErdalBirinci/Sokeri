@@ -57,12 +57,10 @@ export default function ProjectCard({ project, focused, onOpen, onHover }: Props
     >
       <div className="card__glow" aria-hidden="true" />
 
-      <button
-        className="card__media"
-        type="button"
-        onClick={() => onOpen(project.id)}
-        aria-label={`Open ${project.name} interface preview`}
-      >
+      <button className="card__media" type="button" onClick={() => onOpen(project.id)}>
+        {/* The name comes from the button's own text, so the visible chip stays part
+            of it; an aria-label that replaced the text failed the accessible-name check. */}
+        <span className="sr-only">Open {project.name} interface preview</span>
         <span className="card__media-frame">
           <img className="card__media-shot" src={project.preview[0]?.src} alt="" loading="lazy" decoding="async" />
         </span>

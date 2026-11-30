@@ -208,9 +208,35 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 4. `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`)
 5. `actions/deploy-pages` into the `github-pages` environment
 
-`.github/workflows/checks.yml` runs `npm run e2e` on every push and pull request: the service worker
-decides what a returning visitor is served offline, so its cache rules (`sw.js`) are checked in a real
-browser rather than by reading the file.
+`.github/workflows/checks.yml` runs on every push and pull request:
+
+1. **`npm run e2e`** — the service worker decides what a returning visitor is served offline, so its
+   cache rules (`sw.js`) are checked in a real browser rather than by reading the file. The same run
+   checks both pages with axe for the WCAG 2.1 A/AA failures that block someone (missing names,
+   contrast, labels).
+2. **`npm run check:budget`** — the published weight is a budget in `scripts/check-budget.mjs`: total
+   size, scripts and styles, the largest single asset and the preview images. A new dependency or an
+   unoptimised screenshot fails the build instead of shipping.
+3. **`npm run check:screenshots`** — the README screenshots are recorded in `docs/screenshots/source.json`
+   with the hash of the build they came from. When the build moves on without them, the check fails.
+   Re-capture the images, look at them, then run `npm run screenshots:accept`.
+
+`.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
+external URLs (including the six tools' sites and repositories) against the network. It also runs every
+Monday, so a renamed repository or a site that stops answering is noticed without a push. The checker
+lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
+
+```yaml
+- uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main
+  with:
+    dir: dist
+    base: /SokeriSport/
+```
+
+The offline cache name is no longer a number edited by hand: `vite.config.ts` hashes the build output
+and writes that hash into `dist/sw.js`, so a new build always invalidates the old cache.
+
+`.github/dependabot.yml` opens grouped weekly pull requests for npm and GitHub Actions updates.
 
 The repository's Pages source is set to **GitHub Actions**, so nothing is committed to a `gh-pages`
 branch and `dist/` stays out of git.
@@ -231,7 +257,8 @@ Almost all copy lives in data files rather than components:
 - **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
-- **`public/preview/*.jpg`** — the screenshots shown inside the cards and the modal (976×610).
+- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal (976×610).
+- **`public/og.jpg`** — the 1200×630 link preview image, cropped from `docs/screenshots/hero.png`.
 
 Section headings, eyebrows and the principles list are inline in their components
 (`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.

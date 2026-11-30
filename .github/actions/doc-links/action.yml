@@ -1,0 +1,30 @@
+name: Documentation links
+description: >-
+  Check every link in the built HTML: internal paths against the built site,
+  external URLs against the network. Reusable from another repository as
+  `uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main`.
+
+inputs:
+  dir:
+    description: Directory holding the built HTML.
+    required: false
+    default: dist
+  base:
+    description: The path prefix the site is published under.
+    required: false
+    default: /Sokeri/
+  external:
+    description: Check external URLs too, not just internal paths.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Check links
+      shell: bash
+      run: >-
+        node "${{ github.action_path }}/check-links.mjs"
+        --dir "${{ inputs.dir }}"
+        --base "${{ inputs.base }}"
+        --external "${{ inputs.external }}"
