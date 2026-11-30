@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test';
  *  - the home page keeps being the home page after another page is visited.
  */
 
-const CACHE_PREFIX = 'sokeri-six-';
+const CACHE_PREFIX = 'sokeri-labs-';
 const BASE_PATH = '/Sokeri/';
 
 /** This site's shell cache entries, as { path, search }. */
@@ -50,7 +50,7 @@ test('the cache name comes from the build, not a hand-edited version', async ({ 
   const source = await (await request.get('./sw.js')).text();
 
   expect(source).not.toContain('__BUILD_HASH__');
-  expect(source).toMatch(/sokeri-six-[0-9a-f]{12}/);
+  expect(source).toMatch(/sokeri-labs-[0-9a-f]{12}/);
 });
 
 test('visiting the privacy page does not replace the cached home page', async ({ page }) => {

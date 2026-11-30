@@ -1,6 +1,6 @@
 {
-  "name": "Sokeri Six — six tools for type 1 diabetes",
-  "short_name": "Sokeri Six",
+  "name": "Sokeri Labs — six tools for type 1 diabetes",
+  "short_name": "Sokeri Labs",
   "description": "Six independent tools for type 1 diabetes. No accounts, no servers, nothing uploaded.",
   "start_url": "./",
   "scope": "./",
