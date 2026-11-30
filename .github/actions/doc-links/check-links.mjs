@@ -111,6 +111,11 @@ for (const [pathname, pages] of internal) {
   if (!found) failures.push(`${pathname} (linked from ${[...new Set(pages)].join(', ')}) does not exist`)
 }
 
+// A runner is a datacenter address, and some hosts answer it with a wall rather
+// than a page: a 403 or a 429 says nothing about whether the link works for a
+// person. Those are reported and not failed; 404 and 410 are real.
+const BLOCKED_BY_HOST = new Set([401, 403, 405, 429])
+
 async function reachable(url) {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
@@ -121,13 +126,16 @@ async function reachable(url) {
       })
       await response.body?.cancel()
       if (response.status < 400) return null
-      if (attempt === 2) return `${url} answered ${response.status}`
+      if (BLOCKED_BY_HOST.has(response.status)) {
+        return { warning: `${url} answered ${response.status} to an automated client, so it was not verified` }
+      }
+      if (attempt === 2) return { failure: `${url} answered ${response.status}` }
     } catch (error) {
-      if (attempt === 2) return `${url} could not be reached (${error.cause?.code ?? error.name})`
+      if (attempt === 2) return { failure: `${url} could not be reached (${error.cause?.code ?? error.name})` }
     }
     await new Promise((resolve) => setTimeout(resolve, 1000 * attempt))
   }
-  return `${url} could not be reached`
+  return { failure: `${url} could not be reached` }
 }
 
 const queue = [...remote]
@@ -137,11 +145,20 @@ const worker = async () => {
 }
 await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker))
 
-for (const result of results) if (result) failures.push(result)
+const warnings = []
+for (const result of results) {
+  if (result?.failure) failures.push(result.failure)
+  if (result?.warning) warnings.push(result.warning)
+}
 
 console.log(
   `${htmlFiles.length} pages · ${internal.size} internal paths · ${remote.size} external URLs checked`,
 )
+
+if (warnings.length) {
+  console.log('\nNot verified (the host refuses automated clients):')
+  for (const warning of warnings) console.log(`  - ${warning}`)
+}
 
 if (failures.length) {
   console.error('\nBroken links:')
