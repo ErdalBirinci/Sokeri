@@ -5,17 +5,22 @@
  * screenshots were captured before a layout change and stayed in the repository
  * for weeks.
  *
- * docs/screenshots/source.json records the built site the images came from and
- * a hash of each image. This script fails when the build no longer matches, so
- * "the screenshots are current" is a check rather than a memory.
+ * docs/screenshots/source.json records the site the images came from and a hash
+ * of each image. This script fails when the site no longer matches, so "the
+ * screenshots are current" is a check rather than a memory.
+ *
+ * The recorded hash covers the page's own sources, not dist: a Windows checkout
+ * writes CRLF into the copied HTML, so a build hash is not the same on two
+ * machines and could never be recorded once for every contributor.
  *
  * After re-capturing the images, run `npm run screenshots:accept`.
  */
 import { createHash } from 'node:crypto'
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 
-const DIST = 'dist'
+// Everything that decides what the page renders.
+const SOURCES = ['index.html', 'public', 'src']
 const SHOTS = 'docs/screenshots'
 const MANIFEST = join(SHOTS, 'source.json')
 const README = 'README.md'
@@ -36,14 +41,30 @@ async function listFiles(dir) {
 
 const sha256 = async (file) => createHash('sha256').update(await readFile(file)).digest('hex')
 
-async function buildHash() {
-  const files = (await listFiles(DIST))
-    .filter((file) => !file.endsWith('sw.js') && !file.endsWith('.map'))
+// A Windows checkout writes CRLF, so text is hashed with LF endings; images and
+// fonts are hashed as bytes.
+const TEXT_FILES = /\.(?:html|css|js|jsx|mjs|ts|tsx|json|xml|webmanifest|svg|txt)$/
+const normalized = async (file) => {
+  const bytes = await readFile(file)
+  return TEXT_FILES.test(file) ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n')) : bytes
+}
+
+async function sourceHash() {
+  const files = (
+    await Promise.all(
+      SOURCES.map(async (source) =>
+        (await stat(source)).isDirectory() ? listFiles(source) : [source],
+      ),
+    )
+  )
+    .flat()
+    .map(toPosix)
     .sort()
   const hash = createHash('sha256')
   for (const file of files) {
-    hash.update(toPosix(relative(DIST, file)))
-    hash.update(await readFile(file))
+    const bytes = await normalized(file)
+    hash.update(file)
+    hash.update(bytes)
   }
   return hash.digest('hex')
 }
@@ -60,9 +81,9 @@ async function readmeImages() {
 
 let sourceSha
 try {
-  sourceSha = await buildHash()
+  sourceSha = await sourceHash()
 } catch {
-  console.error('No dist directory. Run `npm run build` first.')
+  console.error('The site sources are missing. Run this from the repository root.')
   process.exit(1)
 }
 
@@ -85,7 +106,7 @@ let recorded
 try {
   recorded = JSON.parse(await readFile(MANIFEST, 'utf8'))
 } catch {
-  console.error(`Missing ${MANIFEST}. Run \`npm run build && npm run screenshots:accept\`.`)
+  console.error(`Missing ${MANIFEST}. Run \`npm run screenshots:accept\`.`)
   process.exit(1)
 }
 

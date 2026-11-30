@@ -1,5 +1,5 @@
 /* ============================================================
-   Sokeri Six — design system (light)
+   Sokeri Labs — design system (light)
    ============================================================ */
 
 /* Self-hosted so the page makes no third-party requests (no font CDN). */
@@ -795,6 +795,18 @@ em {
   flex-direction: column;
   padding: clamp(20px, 2.4vw, 32px);
   transform: translateZ(24px);
+}
+
+.card__version {
+  margin-left: 9px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  vertical-align: 1px;
 }
 
 .card__head {

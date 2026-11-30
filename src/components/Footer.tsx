@@ -18,7 +18,7 @@ export default function Footer() {
               </svg>
             </span>
             <span className="brand__word">Sokeri</span>
-            <span className="brand__badge">Six</span>
+            <span className="brand__badge">Labs</span>
           </a>
           <p>Six small tools for type 1 diabetes, built to keep your data where it belongs.</p>
         </div>
@@ -37,11 +37,12 @@ export default function Footer() {
         </div>
 
         <div className="footer__meta">
-          <span>© {new Date().getFullYear()} Sokeri Six</span>
+          <span>© {new Date().getFullYear()} Sokeri Labs</span>
           <span>Built in Espoo, Finland</span>
           <a href="https://github.com/ErdalBirinci/Sokeri/blob/main/LICENSE" target="_blank" rel="noreferrer">
             MIT-licensed
           </a>
+          <a href="./disclaimer.html">Disclaimer</a>
           <a href="./privacy.html">Privacy &amp; accessibility</a>
         </div>
       </div>

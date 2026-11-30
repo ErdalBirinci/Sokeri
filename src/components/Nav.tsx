@@ -49,7 +49,7 @@ export default function Nav() {
   return (
     <header className={`nav${scrolled ? ' nav--solid' : ''}`}>
       <div className="nav__inner">
-        <a className="brand" href="#top" aria-label="Sokeri Six, home">
+        <a className="brand" href="#top" aria-label="Sokeri Labs, home">
           <span className="brand__mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="26" height="26">
               <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -57,7 +57,7 @@ export default function Nav() {
             </svg>
           </span>
           <span className="brand__word">Sokeri</span>{' '}
-          <span className="brand__badge">Six</span>
+          <span className="brand__badge">Labs</span>
         </a>
 
         <nav className="nav__links" aria-label="Sections">

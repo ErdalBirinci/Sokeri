@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disclaimer — Sokeri Labs</title>
+    <meta
+      name="description"
+      content="The one place the six Sokeri tools state what they are and what they are not: educational software, not a medical device, not a dosing calculator, no clinical advice."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/Sokeri/disclaimer.html" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 28,10 28,22 16,29 4,22 4,10' fill='none' stroke='%230E9C82' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%230E9C82'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --ink: #0c0e14;
+        --muted: #5b6372;
+        --line: rgba(12, 14, 20, 0.12);
+        --teal: #0b7f6b;
+        --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0 20px 96px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 26px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .back {
+        color: var(--teal);
+        font-size: 15px;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 40px 0 12px;
+        font-size: clamp(30px, 6vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .lede {
+        margin: 0 0 32px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      h2 {
+        margin: 36px 0 10px;
+        font-size: 21px;
+        font-weight: 600;
+      }
+
+      p,
+      li {
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      ul {
+        margin: 0 0 18px;
+        padding-left: 22px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      a {
+        color: var(--teal);
+      }
+
+      .card {
+        margin: 0 0 18px;
+        padding: 20px 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+
+      .card h2 {
+        margin-top: 0;
+      }
+
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .foot {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+          </svg>
+          Sokeri Labs
+        </a>
+        <a class="back" href="./">← Back to the home page</a>
+      </header>
+
+      <main>
+        <h1>Disclaimer</h1>
+        <p class="lede">
+          This page is the single place where the six Sokeri tools state what they are and what they are not.
+          Every tool links here instead of repeating the wording, so the text cannot drift apart.
+        </p>
+
+        <div class="card">
+          <h2>Not a medical device</h2>
+          <p>
+            None of the six projects is a medical device, a regulated clinical tool or a dosing calculator. They
+            have not been reviewed or approved by any regulator, and no number they show is a treatment
+            decision.
+          </p>
+          <p>
+            Always follow the plan your diabetes team gave you. Never change an insulin dose, a basal rate or a
+            correction factor because of something one of these tools suggested. If a reading and how you feel
+            disagree, trust how you feel and follow your team's guidance.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Education, not advice</h2>
+          <p>
+            The tools exist to make a mechanism visible: what exercise does to glucose, why the fourth hour
+            matters, how a day replays once you know the inputs. They explain; they do not advise.
+          </p>
+          <ul>
+            <li><strong>SokeriSport</strong> is a simulator of a pre-exercise readiness score, not a workout plan.</li>
+            <li><strong>SokeriPlate</strong> is a memory for meals you have already eaten, not a carb counter or a bolus suggestion.</li>
+            <li><strong>SokeriQuest</strong> is a game about a simulated day, not a model of your own body.</li>
+            <li><strong>SokeriReport</strong> lays out the data you imported; the interpretation stays with your clinician.</li>
+            <li><strong>SokeriExtension</strong> displays readings your sensor already produced; it does not calculate insulin.</li>
+            <li><strong>SokeriPilot</strong> repeats a value next to navigation; it is not a safety system and must not replace your sensor's alarms.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Emergencies</h2>
+          <p>
+            In an emergency — a severe low, a suspected DKA, any situation where you are unsure — contact your
+            local emergency number immediately. No page on this site is a substitute for that call.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Your data stays with you</h2>
+          <p>
+            Every tool runs in your browser or on your phone. Nothing is uploaded, there are no accounts and
+            there is no server behind them. What you enter lives in this browser's storage or in the file you
+            export, which means you are also the only copy: export a backup before you clear site data.
+          </p>
+          <p>
+            The <a href="./privacy.html">privacy notice</a> explains what the hosting provider logs, your rights
+            under the GDPR and how to reach the publisher.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>No warranty</h2>
+          <p>
+            The projects are published under the MIT licence, as they are, without warranty of any kind. They are
+            personal, independent and educational work, not a product with a support contract.
+          </p>
+        </div>
+
+        <p class="foot">
+          Last reviewed 30 November 2026. If something here reads wrong, the wording lives in
+          <a href="https://github.com/ErdalBirinci/Sokeri">the repository</a> — open an issue there.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>

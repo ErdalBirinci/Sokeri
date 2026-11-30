@@ -1,4 +1,4 @@
-# Sokeri Six
+# Sokeri Labs
 
 **Six small tools for type 1 diabetes, none of them a server.**
 
@@ -11,7 +11,7 @@ built as a static site, with no accounts, no analytics and no backend.
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Six home page: a headline reading Six tools for type 1. Not one of them phones home, next to a rotating constellation of six coloured nodes." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Six tools for type 1. Not one of them phones home, next to a rotating constellation of six coloured nodes." width="880">
 </p>
 
 ---

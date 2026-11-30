@@ -59,7 +59,11 @@ if (htmlFiles.length === 0) {
 /** The href/src values in one page, resolved to what the visitor would request. */
 function linksIn(html) {
   const found = []
-  for (const match of html.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/g)) {
+  // <link href> is metadata (stylesheet, icon, canonical), not something a
+  // visitor follows. A canonical URL points at the deployed address of the very
+  // page being checked, so it can only fail before that page is published.
+  const body = html.replace(/<link\b[^>]*>/gi, '')
+  for (const match of body.matchAll(/\b(?:href|src)\s*=\s*"([^"]*)"/g)) {
     const value = match[1].trim()
     if (!value || value.startsWith('#') || /^(?:data|mailto|tel|javascript):/i.test(value)) continue
     found.push(value)

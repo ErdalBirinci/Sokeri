@@ -51,7 +51,7 @@ function serviceWorkerCacheVersion(): Plugin {
       }
 
       await writeFile(swPath, source.split(SW_PLACEHOLDER).join(version))
-      console.log(`service worker cache name: sokeri-six-${version}`)
+      console.log(`service worker cache name: sokeri-labs-${version}`)
     },
   }
 }

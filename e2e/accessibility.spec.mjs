@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test';
  * mean a person is blocked, not merely inconvenienced.
  */
 // Relative to the /Sokeri/ base path the preview server publishes under.
-const pages = ['./', './privacy.html'];
+const pages = ['./', './disclaimer.html', './privacy.html'];
 
 for (const path of pages) {
   test(`no serious accessibility violations on ${path}`, async ({ page }) => {
