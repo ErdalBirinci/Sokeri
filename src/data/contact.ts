@@ -5,6 +5,5 @@ export const contact = {
    */
   email: 'erdalbirinci@gmail.com',
   github: 'https://github.com/ErdalBirinci',
-  linkedin: 'https://www.linkedin.com/in/codeforwhat/',
-  site: 'https://grchub.eu/',
+  linkedin: 'https://www.linkedin.com/company/sokerilabs',
 }

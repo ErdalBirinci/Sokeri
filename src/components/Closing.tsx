@@ -42,10 +42,6 @@ export default function Closing() {
             LinkedIn
             <span aria-hidden="true">↗</span>
           </a>
-          <a className="btn btn--ghost" href={contact.site} target="_blank" rel="noreferrer">
-            grchub.eu
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
         <div className="closing__notes reveal">

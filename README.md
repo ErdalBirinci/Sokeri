@@ -149,7 +149,12 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 ├── docs/media/                    # the tour clip and its poster frame
 ├── index.html                     # single entry point
 ├── public/
-│   ├── icon.svg                   # favicon and app icon: the sugar-ring mark
+│   ├── icon.svg                   # favicon source: the sugar-ring mark
+│   ├── favicon-32.png             # PNG favicon for browsers without SVG support
+│   ├── apple-touch-icon.png       # 180 px iOS home-screen icon
+│   ├── icon-192.png               # Android and legacy launcher icon, 192 px
+│   ├── icon-512.png               # Android and legacy launcher icon, 512 px
+│   ├── icon-maskable-512.png      # full-bleed icon for Android's mask
 │   ├── manifest.webmanifest       # PWA manifest (relative URLs)
 │   ├── privacy.html               # privacy, legal and accessibility notice
 │   ├── sw.js                      # offline shell, scoped to its own base path
@@ -187,6 +192,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
 | `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/SokeriLabs/` |
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
+| `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
