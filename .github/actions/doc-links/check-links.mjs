@@ -20,7 +20,6 @@ const dir = option('dir', 'dist')
 const base = option('base', '/Sokeri/')
 const timeout = Number(option('timeout', '20000'))
 const concurrency = Number(option('concurrency', '6'))
-const external = option('external', 'true') !== 'false'
 const ignored = new Set(option('ignore', '').split(',').filter(Boolean))
 
 const asPosix = (path) => path.split('\\').join('/')
@@ -76,7 +75,7 @@ for (const file of htmlFiles) {
   for (const link of linksIn(await readFile(file, 'utf8'))) {
     const url = new URL(link, `https://site.invalid${base}${page.replace(/^\//, '')}`)
     if (url.origin !== 'https://site.invalid') {
-      if (external && !ignored.has(link) && !ignored.has(url.origin)) remote.add(url.href)
+      if (!ignored.has(link) && !ignored.has(url.origin)) remote.add(url.href)
       continue
     }
     if (!url.pathname.startsWith(base)) {
@@ -87,26 +86,24 @@ for (const file of htmlFiles) {
   }
 }
 
-if (external) {
-  for (const file of scriptFiles) {
-    const text = await readFile(file, 'utf8')
-    for (const match of text.matchAll(/https?:\/\/[^\s"'`)\\<>]+/g)) {
-      const url = match[0].replace(/[.,;]+$/, '')
-      // The scan is textual, so it also finds template literals and comments
-      // (`http://localhost:${port}`). Those are not links: skip what does not
-      // parse instead of failing the whole check.
-      let parsed
-      try {
-        parsed = new URL(url)
-      } catch {
-        continue
-      }
-      // Example strings in a bundle ("https://a@b", an e-mail address used in a
-      // test) parse as URLs but no visitor can click them: a public hostname
-      // has a dot in it.
-      if (!parsed.hostname.includes('.')) continue
-      if (!ignored.has(url) && !ignored.has(parsed.origin)) remote.add(url)
+for (const file of scriptFiles) {
+  const text = await readFile(file, 'utf8')
+  for (const match of text.matchAll(/https?:\/\/[^\s"'`)\\<>]+/g)) {
+    const url = match[0].replace(/[.,;]+$/, '')
+    // The scan is textual, so it also finds template literals and comments
+    // (`http://localhost:${port}`). Those are not links: skip what does not
+    // parse instead of failing the whole check.
+    let parsed
+    try {
+      parsed = new URL(url)
+    } catch {
+      continue
     }
+    // Example strings in a bundle ("https://a@b", an e-mail address used in a
+    // test) parse as URLs but no visitor can click them: a public hostname
+    // has a dot in it.
+    if (!parsed.hostname.includes('.')) continue
+    if (!ignored.has(url) && !ignored.has(parsed.origin)) remote.add(url)
   }
 }
 
