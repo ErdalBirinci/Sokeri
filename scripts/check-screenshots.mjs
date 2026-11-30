@@ -36,6 +36,13 @@ async function listFiles(dir) {
 
 const sha256 = async (file) => createHash('sha256').update(await readFile(file)).digest('hex')
 
+// A Windows checkout writes CRLF into the copied HTML and sw.js, so hashing the
+// raw bytes would make the same commit produce two different build hashes.
+const TEXT_FILES = /\.(?:html|css|js|mjs|json|webmanifest|svg|txt)$/;
+const normalized = async (file) => {
+  const bytes = await readFile(file);
+  return TEXT_FILES.test(file) ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n')) : bytes;
+};
 async function buildHash() {
   const files = (await listFiles(DIST))
     .filter((file) => !file.endsWith('sw.js') && !file.endsWith('.map'))
@@ -43,7 +50,7 @@ async function buildHash() {
   const hash = createHash('sha256')
   for (const file of files) {
     hash.update(toPosix(relative(DIST, file)))
-    hash.update(await readFile(file))
+    hash.update(await normalized(file))
   }
   return hash.digest('hex')
 }
