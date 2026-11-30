@@ -92,7 +92,16 @@ if (external) {
     const text = await readFile(file, 'utf8')
     for (const match of text.matchAll(/https?:\/\/[^\s"'`)\\<>]+/g)) {
       const url = match[0].replace(/[.,;]+$/, '')
-      if (!ignored.has(url) && !ignored.has(new URL(url).origin)) remote.add(url)
+      // The scan is textual, so it also finds template literals and comments
+      // (`http://localhost:${port}`). Those are not links: skip what does not
+      // parse instead of failing the whole check.
+      let parsed
+      try {
+        parsed = new URL(url)
+      } catch {
+        continue
+      }
+      if (!ignored.has(url) && !ignored.has(parsed.origin)) remote.add(url)
     }
   }
 }
