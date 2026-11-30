@@ -291,9 +291,21 @@ em {
 }
 
 .brand__mark {
-  color: var(--teal);
+  color: var(--ink);
   display: grid;
   place-items: center;
+}
+
+/* The sugar ring in the text colour, the person in the brand teal. */
+.brand__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.brand__dot {
+  fill: var(--teal);
 }
 
 .brand__word {

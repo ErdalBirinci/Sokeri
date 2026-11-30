@@ -120,8 +120,8 @@ Mobile, 390 px wide (navigation collapses to the brand, the theme switch and one
   <img src="docs/screenshots/mobile-hero.png" alt="The same hero on a phone: stacked headline, description, two buttons and the constellation below." width="320">
 </p>
 
-All four were captured from the deployed site with headless Chrome at 1440 px wide (mobile at 390 px,
-2× density) and live in [`docs/screenshots`](docs/screenshots). The clip was recorded from the same
+The images were captured from the production build with headless Chrome at 1440 px wide (the phone at
+390 px, 2.5× density) and live in [`docs/screenshots`](docs/screenshots). The clip was recorded from the same
 site with Playwright at 1280×800 and encoded with ffmpeg; click the still to play it.
 
 ## Tech stack
@@ -144,11 +144,12 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 ```
 .
 ├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
+├── docs/brand/                    # the mark, the lockups, the link-preview source, the LinkedIn copy
 ├── docs/screenshots/              # images used by this README
 ├── docs/media/                    # the tour clip and its poster frame
 ├── index.html                     # single entry point
 ├── public/
-│   ├── icon.svg                   # app icon
+│   ├── icon.svg                   # favicon and app icon: the sugar-ring mark
 │   ├── manifest.webmanifest       # PWA manifest (relative URLs)
 │   ├── privacy.html               # privacy, legal and accessibility notice
 │   ├── sw.js                      # offline shell, scoped to its own base path
@@ -185,6 +186,7 @@ npm run dev        # http://127.0.0.1:5173
 | --- | --- |
 | `npm run dev` | Vite dev server on `127.0.0.1:5173`, base `/` |
 | `npm run build` | `tsc --noEmit` then `vite build` into `dist/`, base `/SokeriLabs/` |
+| `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
@@ -258,7 +260,8 @@ Almost all copy lives in data files rather than components:
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
 - **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal (976×610).
-- **`public/og.jpg`** — the 1200×630 link preview image, cropped from `docs/screenshots/hero.png`.
+- **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
+  with `npm run build:og`.
 
 Section headings, eyebrows and the principles list are inline in their components
 (`Mission.tsx`, `Approach.tsx`, `Closing.tsx`), because they are prose rather than structured data.

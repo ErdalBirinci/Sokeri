@@ -51,9 +51,9 @@ export default function Nav() {
       <div className="nav__inner">
         <a className="brand" href="#top" aria-label="Sokeri Labs, home">
           <span className="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="26" height="26">
-              <polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="none" stroke="currentColor" strokeWidth="1.6" />
-              <circle cx="16" cy="16" r="2.2" fill="currentColor" />
+            <svg viewBox="0 0 64 64" width="26" height="26">
+              <path className="brand__ring" d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" />
+              <circle className="brand__dot" cx="32" cy="32" r="6.5" />
             </svg>
           </span>
           <span className="brand__word">Sokeri</span>{' '}
