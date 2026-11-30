@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+/**
+ * The README shows the site, and nothing else opens a browser to prove those
+ * images still show what the site renders. They drifted once already: the
+ * screenshots were captured before a layout change and stayed in the repository
+ * for weeks.
+ *
+ * docs/screenshots/source.json records the built site the images came from and
+ * a hash of each image. This script fails when the build no longer matches, so
+ * "the screenshots are current" is a check rather than a memory.
+ *
+ * After re-capturing the images, run `npm run screenshots:accept`.
+ */
+import { createHash } from 'node:crypto'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { join, relative } from 'node:path'
+
+const DIST = 'dist'
+const SHOTS = 'docs/screenshots'
+const MANIFEST = join(SHOTS, 'source.json')
+const README = 'README.md'
+
+const accept = process.argv.includes('--write')
+const toPosix = (path) => path.split('\\').join('/')
+
+async function listFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true })
+  const nested = await Promise.all(
+    entries.map((entry) => {
+      const path = join(dir, entry.name)
+      return entry.isDirectory() ? listFiles(path) : Promise.resolve([path])
+    }),
+  )
+  return nested.flat()
+}
+
+const sha256 = async (file) => createHash('sha256').update(await readFile(file)).digest('hex')
+
+async function buildHash() {
+  const files = (await listFiles(DIST))
+    .filter((file) => !file.endsWith('sw.js') && !file.endsWith('.map'))
+    .sort()
+  const hash = createHash('sha256')
+  for (const file of files) {
+    hash.update(toPosix(relative(DIST, file)))
+    hash.update(await readFile(file))
+  }
+  return hash.digest('hex')
+}
+
+/** Every image the README embeds, as repository-relative paths. */
+async function readmeImages() {
+  const text = await readFile(README, 'utf8')
+  const paths = new Set()
+  for (const match of text.matchAll(/(?:src|href)="([^"]+\.(?:png|jpe?g|webp|gif|mp4))"/g)) {
+    if (!/^https?:/.test(match[1])) paths.add(match[1])
+  }
+  return [...paths]
+}
+
+let sourceSha
+try {
+  sourceSha = await buildHash()
+} catch {
+  console.error('No dist directory. Run `npm run build` first.')
+  process.exit(1)
+}
+
+const images = Object.fromEntries(
+  await Promise.all(
+    (await listFiles(SHOTS))
+      .filter((file) => file !== MANIFEST)
+      .sort()
+      .map(async (file) => [toPosix(relative(SHOTS, file)), await sha256(file)]),
+  ),
+)
+
+if (accept) {
+  await writeFile(MANIFEST, `${JSON.stringify({ sourceSha, images }, null, 2)}\n`)
+  console.log(`Recorded ${Object.keys(images).length} images against build ${sourceSha.slice(0, 12)}.`)
+  process.exit(0)
+}
+
+let recorded
+try {
+  recorded = JSON.parse(await readFile(MANIFEST, 'utf8'))
+} catch {
+  console.error(`Missing ${MANIFEST}. Run \`npm run build && npm run screenshots:accept\`.`)
+  process.exit(1)
+}
+
+const problems = []
+
+if (recorded.sourceSha !== sourceSha) {
+  problems.push(
+    `the site changed since the screenshots were captured (recorded ${recorded.sourceSha.slice(
+      0,
+      12,
+    )}, build ${sourceSha.slice(0, 12)})`,
+  )
+}
+
+for (const [name, hash] of Object.entries(recorded.images ?? {})) {
+  if (!(name in images)) problems.push(`docs/screenshots/${name} is recorded but missing`)
+  else if (images[name] !== hash) problems.push(`docs/screenshots/${name} changed since it was recorded`)
+}
+for (const name of Object.keys(images)) {
+  if (!(name in (recorded.images ?? {}))) problems.push(`docs/screenshots/${name} is new and unrecorded`)
+}
+
+// Only the recorded directory is verified here; docs/media is a clip and its poster.
+for (const image of await readmeImages()) {
+  if (image.startsWith(`${SHOTS}/`) && !(toPosix(relative(SHOTS, image)) in images)) {
+    problems.push(`${README} references ${image}, which is not in ${SHOTS}`)
+  }
+}
+
+if (problems.length) {
+  console.error('The README screenshots are out of date:')
+  for (const problem of problems) console.error(`  - ${problem}`)
+  console.error('\nRe-capture them from the current build, check them, then run `npm run screenshots:accept`.')
+  process.exit(1)
+}
+
+console.log(`Screenshots match build ${sourceSha.slice(0, 12)} (${Object.keys(images).length} images).`)

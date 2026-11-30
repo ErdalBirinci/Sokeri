@@ -1,8 +1,9 @@
 name: Checks
 
-# The service worker decides what a returning visitor is served offline, and
-# nothing else in this repository opens a browser. This runs the Playwright test
-# on the same production build that Pages publishes.
+# Two things a visitor depends on that nothing else in this repository proves:
+# the service worker decides what a returning visitor is served offline, and the
+# page's weight and README decide what they see first. Everything here runs on
+# the same production build that Pages publishes.
 on:
   push:
     branches: [main]
@@ -14,7 +15,7 @@ permissions:
 
 jobs:
   browser:
-    name: Service worker cache rules
+    name: Service worker cache rules and accessibility
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,3 +42,29 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  build:
+    name: Weight and screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Weight budget
+        run: npm run check:budget
+
+      # The README shows the site; this fails when the build has moved on and the
+      # images have not. Re-capture, look at them, then `npm run screenshots:accept`.
+      - name: README screenshots are current
+        run: npm run check:screenshots

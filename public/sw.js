@@ -1,4 +1,8 @@
-const CACHE = 'sokeri-six-v3'
+// The cache name is filled in at build time from a hash of the build output
+// (see vite.config.ts). A new build therefore gets a new cache, and the activate
+// handler deletes every other one — which is what makes the offline copy roll
+// without anyone remembering to edit a version number.
+const CACHE = 'sokeri-six-__BUILD_HASH__'
 const BASE = self.registration.scope
 const SHELL = [BASE, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`]
 

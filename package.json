@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check:budget": "node scripts/check-budget.mjs",
+    "check:screenshots": "node scripts/check-screenshots.mjs",
+    "screenshots:accept": "node scripts/check-screenshots.mjs --write",
+    "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /Sokeri/"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -15,10 +19,12 @@
     "three": "0.160.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/three": "0.160.0",
-    "@playwright/test": "^1.65.1",
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "~5.6.3",
     "vite": "^5.4.11"

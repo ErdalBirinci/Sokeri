@@ -49,9 +49,9 @@ export const projects: Project[] = [
     storage: 'Android storage on your phone',
     leavesDevice: 'Only if you add Nightscout',
     preview: [
-      { src: previewShot('pilot-live.jpg'), caption: 'The cockpit, beside the map' },
-      { src: previewShot('pilot-1.jpg'), caption: 'Choosing the CGM source' },
-      { src: previewShot('pilot-2.jpg'), caption: 'Target range settings' },
+      { src: previewShot('pilot-live.webp'), caption: 'The cockpit, beside the map' },
+      { src: previewShot('pilot-1.webp'), caption: 'Choosing the CGM source' },
+      { src: previewShot('pilot-2.webp'), caption: 'Target range settings' },
     ],
   },
   {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     docsLink: 'https://github.com/ErdalBirinci/SokeriExtension#readme',
     storage: 'chrome.storage in your browser',
     leavesDevice: 'Only your sensor provider',
-    preview: [{ src: previewShot('extension-live.jpg'), caption: 'Toolbar reading and chart' }],
+    preview: [{ src: previewShot('extension-live.webp'), caption: 'Toolbar reading and chart' }],
   },
   {
     id: 'sokerisport',
@@ -103,8 +103,8 @@ export const projects: Project[] = [
     storage: 'localStorage on your device',
     leavesDevice: 'No',
     preview: [
-      { src: previewShot('sport-live.jpg'), caption: 'The simulator, with its 3-hour projection' },
-      { src: previewShot('sport-2.jpg'), caption: 'The plan' },
+      { src: previewShot('sport-live.webp'), caption: 'The simulator, with its 3-hour projection' },
+      { src: previewShot('sport-2.webp'), caption: 'The plan' },
     ],
   },
   {
@@ -131,8 +131,8 @@ export const projects: Project[] = [
     storage: 'IndexedDB on your device',
     leavesDevice: 'No',
     preview: [
-      { src: previewShot('plate-live.jpg'), caption: 'The journal and weekly review' },
-      { src: previewShot('plate-2.jpg'), caption: 'History' },
+      { src: previewShot('plate-live.webp'), caption: 'The journal and weekly review' },
+      { src: previewShot('plate-2.webp'), caption: 'History' },
     ],
   },
   {
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     docsLink: 'https://github.com/ErdalBirinci/SokeriReport#readme',
     storage: 'Memory, cleared with the tab',
     leavesDevice: 'No',
-    preview: [{ src: previewShot('report-live.jpg'), caption: 'The one-page report' }],
+    preview: [{ src: previewShot('report-live.webp'), caption: 'The one-page report' }],
   },
   {
     id: 'sokeriquest',
@@ -184,8 +184,8 @@ export const projects: Project[] = [
     storage: 'localStorage on your device',
     leavesDevice: 'No',
     preview: [
-      { src: previewShot('quest-live.jpg'), caption: 'Choose a day' },
-      { src: previewShot('quest-1.jpg'), caption: 'A simulated day' },
+      { src: previewShot('quest-live.webp'), caption: 'Choose a day' },
+      { src: previewShot('quest-1.webp'), caption: 'A simulated day' },
     ],
   },
 ]
