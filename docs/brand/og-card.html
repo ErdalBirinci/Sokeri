@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sokeri Labs — link preview</title>
+    <!--
+      The source of public/og.jpg. `npm run build:og` renders this file at
+      1200×630 with headless Chromium, so the link preview is the brand rather
+      than a crop of a screenshot that goes stale.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: block;
+        src: url('../../src/fonts/inter-tight.woff2') format('woff2');
+      }
+
+      @font-face {
+        font-family: 'Instrument Serif';
+        font-style: italic;
+        font-weight: 400;
+        font-display: block;
+        src: url('../../src/fonts/instrument-serif-italic.woff2') format('woff2');
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        background: #f7f6f2;
+        color: #0c0e14;
+        font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px 52px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(760px 520px at 88% 4%, rgba(11, 127, 107, 0.13), transparent 62%),
+          radial-gradient(620px 480px at 4% 96%, rgba(86, 70, 190, 0.1), transparent 64%);
+        pointer-events: none;
+      }
+
+      .brand {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .brand svg {
+        display: block;
+      }
+
+      .word {
+        font-size: 31px;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+
+      .word em {
+        font-style: normal;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: #0b7f6b;
+      }
+
+      .headline {
+        position: relative;
+        margin: 62px 0 0;
+        font-size: 62px;
+        font-weight: 500;
+        line-height: 1.04;
+        letter-spacing: -0.042em;
+        max-width: 960px;
+      }
+
+      .headline em {
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        background: linear-gradient(100deg, #0b7f6b 0%, #4f42b4 58%, #9a610f 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 0.04em;
+      }
+
+      .lede {
+        position: relative;
+        margin: 26px 0 0;
+        max-width: 780px;
+        font-size: 18px;
+        line-height: 1.55;
+        color: #5b6372;
+      }
+
+      .foot {
+        position: relative;
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(12, 14, 20, 0.12);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .facts {
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #67707f;
+      }
+
+      .url {
+        font-size: 14px;
+        letter-spacing: -0.005em;
+        color: #0b7f6b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <span class="glow" aria-hidden="true"></span>
+
+      <div class="brand">
+        <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+          <path
+            d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z"
+            fill="none"
+            stroke="#0C0E14"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+          <circle cx="32" cy="32" r="6.5" fill="#0B7F6B" />
+        </svg>
+        <span class="word">Sokeri <em>Labs</em></span>
+      </div>
+
+      <p class="headline">
+        Six tools for type 1 diabetes.<br />
+        Not one of them phones <em>home</em>.
+      </p>
+
+      <p class="lede">
+        An Android Auto cockpit, a browser extension, two installable PWAs, a clinic report and a day you
+        can replay.
+      </p>
+
+      <div class="foot">
+        <span class="facts">No accounts · No servers · Nothing uploaded</span>
+        <span class="url">erdalbirinci.github.io/SokeriLabs</span>
+      </div>
+    </div>
+  </body>
+</html>

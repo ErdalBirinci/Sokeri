@@ -1,11 +1,11 @@
 {
-  "sourceSha": "9d8a9b15d72e35be7b2e9750f5018147a44196b0bb769767d33ebde1e5eaf606",
+  "sourceSha": "b428a1c30581c52739bec9f6b1356d7c4f0776b5b6a0f3e89d2d39e57ca6ee0c",
   "images": {
-    "finder.png": "e969aedf7c55d4dfdee9ecc929f1078672aaf6d4abf8b7eb35e3e647bc8b7cc3",
-    "hero.png": "0f06e3306e4937f9b85fcb04fe25770fb47ea0129e1c44c9a5ff38cd0a80aaa7",
-    "mobile-hero.png": "a20f0788e0f7491777973ddb37033cba1d886c28c0183d408a2f5670bd78d9b9",
-    "modal.png": "81f03e7265e68064b26612fbd934161d6ad65373616446f3e2f04fe2d67bb2a6",
-    "privacy.png": "6af378ad8868ea02d38a5846d6754a9cd8ba9a3d24edc781e2d8328144f01958",
-    "projects.png": "cc29cfe8f88cda9ec36ef3531dbaaf0f5af21b03d3e99cbdf06d3ce5257ffb6b"
+    "finder.png": "8672e62154b3c22fc333ad4122d2c0d973f74295d745b4c05c7064383fcb6346",
+    "hero.png": "5007628e393c0b670d9e654f0114ecee0531c3803209fccdaee3d3e4220733b8",
+    "mobile-hero.png": "57db57f5e0709e627f920bf1a8547bf01333d3103ac41b6fcb1f42f1f291603d",
+    "modal.png": "93761b2ef89ff492a84532ac8c9eb75258f3b7eb366f906118279cca31b0044c",
+    "privacy.png": "54adfc4981a5e6a5fa5a927b6c9eedf954ebe06d68dbdb67d640310fe9a31f4e",
+    "projects.png": "f26e577de0e627a7344ea845b591440844340e37e3d0c267efca7961cd96a1fa"
   }
 }

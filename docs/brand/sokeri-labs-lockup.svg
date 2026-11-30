@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258 64" width="258" height="64" role="img" aria-label="Sokeri Labs">
+  <title>Sokeri Labs</title>
+  <g transform="translate(5 9) scale(0.72)">
+  
+  <!-- The sugar ring: six closed sides, one for each tool. Nothing leaves the device. -->
+  <path d="M32 8 L52.78 20 L52.78 44 L32 56 L11.22 44 L11.22 20 Z" fill="none" stroke="#0C0E14" stroke-width="4" stroke-linejoin="round" />
+  <!-- The person the six tools are built around. -->
+  <circle cx="32" cy="32" r="6.5" fill="#0B7F6B" />
+  </g>
+  <text x="62" y="43" font-family="'Inter Tight', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="33" fill="#0C0E14"><tspan font-weight="700" letter-spacing="-0.03em">Sokeri</tspan><tspan font-weight="500" letter-spacing="0.01em" fill="#0B7F6B"> Labs</tspan></text>
+</svg>
