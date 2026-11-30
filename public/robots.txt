@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://erdalbirinci.github.io/Sokeri/sitemap.xml
+Sitemap: https://erdalbirinci.github.io/SokeriLabs/sitemap.xml

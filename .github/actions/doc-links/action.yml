@@ -2,7 +2,7 @@ name: Documentation links
 description: >-
   Check every link in the built HTML: internal paths against the built site,
   external URLs against the network. Reusable from another repository as
-  `uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main`.
+  `uses: ErdalBirinci/SokeriLabs/.github/actions/doc-links@main`.
 
 inputs:
   dir:
@@ -12,7 +12,7 @@ inputs:
   base:
     description: The path prefix the site is published under.
     required: false
-    default: /Sokeri/
+    default: /SokeriLabs/
   ignore:
     description: >-
       Comma-separated URLs or origins to skip. A bundled dependency carries

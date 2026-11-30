@@ -17,7 +17,7 @@ const option = (name, fallback) => {
 }
 
 const dir = option('dir', 'dist')
-const base = option('base', '/Sokeri/')
+const base = option('base', '/SokeriLabs/')
 const timeout = Number(option('timeout', '20000'))
 const concurrency = Number(option('concurrency', '6'))
 const ignored = new Set(option('ignore', '').split(',').filter(Boolean))
@@ -145,7 +145,7 @@ async function reachable(url) {
       const response = await fetch(url, {
         redirect: 'follow',
         signal: AbortSignal.timeout(timeout),
-        headers: { 'user-agent': 'Sokeri link check (+https://erdalbirinci.github.io/Sokeri/)' },
+        headers: { 'user-agent': 'Sokeri link check (+https://erdalbirinci.github.io/SokeriLabs/)' },
       })
       await response.body?.cancel()
       if (response.status < 400) return null

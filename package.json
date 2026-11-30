@@ -11,7 +11,7 @@
     "check:budget": "node scripts/check-budget.mjs",
     "check:screenshots": "node scripts/check-screenshots.mjs",
     "screenshots:accept": "node scripts/check-screenshots.mjs --write",
-    "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /Sokeri/"
+    "check:links": "node .github/actions/doc-links/check-links.mjs --dir dist --base /SokeriLabs/"
   },
   "dependencies": {
     "react": "^18.3.1",

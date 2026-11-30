@@ -1,6 +1,6 @@
 export type Preview = { src: string; caption: string }
 
-// Public assets live under the deployed base path (/Sokeri/ on GitHub Pages).
+// Public assets live under the deployed base path (/SokeriLabs/ on GitHub Pages).
 const previewShot = (file: string) => `${import.meta.env.BASE_URL}preview/${file}`
 
 export type Project = {

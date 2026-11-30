@@ -37,4 +37,4 @@ jobs:
         uses: ./.github/actions/doc-links
         with:
           dir: dist
-          base: /Sokeri/
+          base: /SokeriLabs/
