@@ -44,8 +44,8 @@ tracking and no build-time dependency on a third-party service.
 
 Everything the page states about the tools is a claim about the tools themselves — an Android Auto app
 that reads the CGM notification, a Manifest V3 extension, installable PWAs, a browser-only report
-generator, a plain-HTML simulation and an emergency lock screen. The site never implies medical function: each tool is described as
-*not* a medical device and *not* a dosing calculator, and the footer repeats it.
+generator, a plain-HTML simulation and an emergency lock screen. The site never implies medical function:
+each tool is described as *not* a medical device and *not* a dosing calculator, and the footer repeats it.
 
 **What it is not:** a medical device, a dosing calculator, medical advice, or a place to enter health
 data. Nothing you type anywhere on this site is collected or transmitted.
@@ -90,7 +90,7 @@ Two details worth knowing if you touch the layout:
 ## Screenshots
 
 A twelve-second tour of the home page, from the hero to the cards
-([`docs/media/tour.mp4`](docs/media/tour.mp4), 280 kB):
+([`docs/media/tour.mp4`](docs/media/tour.mp4), 432 kB):
 
 <p align="center">
   <a href="docs/media/tour.mp4">
@@ -101,7 +101,7 @@ A twelve-second tour of the home page, from the hero to the cards
 The matcher — three questions, one tool to start with, no account:
 
 <p align="center">
-  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with four answer buttons." width="880">
+  <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with five answer buttons." width="880">
 </p>
 
 The cards, each with a screen of the real interface:
@@ -131,15 +131,15 @@ site with Playwright at 1280×800 and encoded with ffmpeg; click the still to pl
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Framework | React 18.3 + TypeScript 5.6 | Components for the matcher, cards, modal and chart; types for the project data |
-| Build | Vite 5.4 | Fast dev server, small production bundle, GitHub Pages friendly |
+| Build | Vite 8.4 | Fast dev server, small production bundle, GitHub Pages friendly |
 | 3D | three.js 0.160 | The hero constellation: instanced nodes, hover labels, click ripple |
 | Styling | One hand-written `src/index.css` (~2.6k lines) | Design tokens, light and dark themes, no CSS framework |
 | Routing | None | A single page with anchors; state lives in the URL hash for project links |
 | Fonts | Self-hosted WOFF2 (`src/fonts`) | No font CDN, so no third-party request and no IP transfer |
 | Analytics | None | There is nothing to consent to |
 
-Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loaded as a separate
-~473 kB chunk (121 kB gzipped) on demand, and ~38 kB of CSS (8.5 kB gzipped).
+Production bundle: ~190 kB of JavaScript (61 kB gzipped) plus the hero scene loaded as a separate
+~481 kB chunk (121 kB gzipped) on demand, and ~38 kB of CSS (8.7 kB gzipped).
 
 ## Project structure
 
@@ -196,7 +196,11 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
-| `npm run check:status` | Asks every published site for `status.json` and checks the version chips' source
+| `npm run check:status` | Asks every published site for `status.json` and checks the version chips' source |
+| `npm run check:budget` | Measures `dist/` against the size budgets in `scripts/check-budget.mjs` |
+| `npm run check:screenshots` | Fails when the README images no longer match the build they came from |
+| `npm run screenshots:accept` | Records the current images and build hash after a re-capture |
+| `npm run check:links` | Checks every internal path and external URL the built site publishes |
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
@@ -236,7 +240,8 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
-also fetches each tool's `status.json`, because a missing version chip is otherwise silent. The checker
+also fetches each tool's `status.json`, because a missing version chip is otherwise silent. A tool that
+does not publish one yet (SokeriID today) is listed as skipped rather than failing the run. The checker
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml
@@ -270,7 +275,9 @@ Almost all copy lives in data files rather than components:
 - **`src/data/contact.ts`** — the contact e-mail, GitHub, LinkedIn and site links. The e-mail is the first
   button in the closing section; emptying the field hides that button again, and the privacy notice points
   at the same address.
-- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal (976×610).
+- **`public/preview/*.webp`** — the screenshots shown inside the cards and the modal: landscape
+  shots at 976×610, plus portrait exports such as SokeriID's lock screen, which the modal recognises
+  by their ratio.
 - **`public/og.jpg`** — the 1200×630 link preview, rendered from `docs/brand/og-card.html`
   with `npm run build:og`.
 - **`public/icon.svg` and the PNG icons** — the mark, and the sizes iOS and Android ask for;
