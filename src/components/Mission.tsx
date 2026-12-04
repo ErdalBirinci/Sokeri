@@ -9,7 +9,7 @@ const pillars = [
   },
   {
     title: 'Free, and MIT-licensed',
-    body: 'Six public repositories. Fork them, translate them, or send the improvement back.',
+    body: 'Open repositories. Fork them, translate them, or send the improvement back.',
   },
 ]
 
@@ -35,8 +35,8 @@ export default function Mission() {
               after a late dinner, in an appointment that lasts fifteen minutes.
             </p>
             <p>
-              These six tools each take one of those decisions and make it legible. Five run in a browser
-              and install like an app; one lives on a car screen and never asks for an account.
+              Each of these tools takes one of those decisions and makes it legible. Most run in a browser,
+              a few install like an app, and one lives on a car screen — none of them asks for an account.
             </p>
           </div>
         </div>

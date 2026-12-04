@@ -17,7 +17,7 @@ const principles = [
   },
   {
     title: 'State the limits out loud',
-    body: 'Not a medical device, not a dosing calculator, not a replacement for a care team. All six say so on their own front page.',
+    body: 'Not a medical device, not a dosing calculator, not a replacement for a care team. Every one of them says so on its own front page.',
   },
 ]
 
@@ -33,7 +33,7 @@ export default function Approach() {
           <h2 className="h2 reveal">
             Five habits behind
             <br />
-            all <em>six</em>.
+            all <em>of them</em>.
           </h2>
         </div>
 

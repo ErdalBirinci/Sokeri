@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { projects } from '../data/projects'
 
 export type SceneHandle = { dispose: () => void }
 export type SceneOptions = {
@@ -6,8 +7,10 @@ export type SceneOptions = {
   onHover?: (index: number, x: number, y: number) => void
 }
 
-const NODE_COLORS = [0x0b7f6b, 0x1f5bb8, 0x5646be, 0x9a610f, 0xa83650, 0x237a45]
-const NODE_COUNT = 6
+// The ring follows the project data: a new tool adds a node in its own accent
+// colour, the same one its card and its spoke in the spine use.
+const NODE_COLORS = projects.map((project) => parseInt(project.accent.slice(1), 16))
+const NODE_COUNT = NODE_COLORS.length
 const RING_RADIUS = 2.5
 
 function makeGlowTexture(): THREE.Texture {
@@ -91,7 +94,7 @@ export function createConstellation(container: HTMLElement, options: SceneOption
   root.add(seed)
   disposables.push(seedGeometry, seedMaterial)
 
-  // ---- six orbiting nodes --------------------------------------------------
+  // ---- one orbiting node per tool ------------------------------------------
   const nodePositions: THREE.Vector3[] = []
   const nodeSprites: THREE.Sprite[] = []
   const nodeDots: THREE.Mesh[] = []

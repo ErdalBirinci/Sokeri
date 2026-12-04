@@ -4,7 +4,7 @@ import { projects } from '../data/projects'
 const HeroCanvas = lazy(() => import('./HeroCanvas'))
 
 const meta = [
-  { value: '06', label: 'Tools' },
+  { value: String(projects.length).padStart(2, '0'), label: 'Tools' },
   { value: '00', label: 'Accounts' },
   { value: '00', label: 'Servers' },
   { value: 'MIT', label: 'Licence' },
@@ -56,11 +56,11 @@ export default function Hero({ onSelect }: Props) {
         <div className="hero__copy">
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            Six tools · type 1 diabetes
+            Small tools · type 1 diabetes
           </p>
 
           <h1 className="hero__title">
-            Six tools for type 1.
+            Small tools for type&nbsp;1.
             <br />
             Not one of them
             <br />
@@ -68,14 +68,14 @@ export default function Hero({ onSelect }: Props) {
           </h1>
 
           <p className="hero__lede">
-            From an Android Auto cockpit to a clinic-ready report: six small, explainable tools for the
-            decisions type 1 diabetes makes you repeat every day. No accounts, no analytics, nothing
-            uploaded — none of them has a server to upload to.
+            From an Android Auto cockpit to a lock screen a stranger can read: small, explainable tools
+            for the decisions type 1 diabetes makes you repeat every day. No accounts, no analytics,
+            nothing uploaded — none of them has a server to upload to.
           </p>
 
           <div className="hero__actions">
             <a className="btn btn--primary" href="#projects">
-              See all six
+              See every tool
               <span aria-hidden="true">↓</span>
             </a>
             <a className="btn btn--ghost" href="#finder">

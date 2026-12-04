@@ -17,7 +17,7 @@ export default function Closing() {
         </h2>
 
         <p className="closing__lede reveal">
-          Six tools built in Espoo, Finland, for people who live with type 1 diabetes and the people who
+          Small tools built in Espoo, Finland, for people who live with type 1 diabetes and the people who
           look after them. If something here is useful, or you would like to translate one of them, get in
           touch.
         </p>
@@ -51,7 +51,7 @@ export default function Closing() {
           </div>
           <div>
             <span className="closing__note-label">Licence</span>
-            <p>MIT across all six repositories. Free to use, fork and adapt — translation welcome.</p>
+            <p>MIT across every repository. Free to use, fork and adapt — translation welcome.</p>
           </div>
           <div>
             <span className="closing__note-label">Not</span>
