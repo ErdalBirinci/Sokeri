@@ -6,7 +6,7 @@ import DataMatrix from './DataMatrix'
 const points = [
   {
     title: 'No accounts, anywhere',
-    body: 'Not one of the six asks for an email, a password or a profile. Your readings live in localStorage, IndexedDB, your own Nightscout server, or an encrypted file you keep.',
+    body: 'Not one of them asks for an email, a password or a profile. Your readings live in localStorage, IndexedDB, your own Nightscout server, or an encrypted file you keep.',
   },
   {
     title: 'No servers of mine',
@@ -79,7 +79,7 @@ export default function System() {
               04 — The shared spine
             </p>
             <h2 className="h2 reveal">
-              Six separate tools.
+              Separate tools.
               <br />
               One <em>stubborn</em> set of rules.
             </h2>
@@ -128,7 +128,7 @@ export default function System() {
 
               <circle cx="240" cy="240" r="30" className="system__core-disc" />
               <text x="240" y="236" textAnchor="middle" className="system__svg-core">
-                6
+                {projects.length}
               </text>
               <text x="240" y="252" textAnchor="middle" className="system__svg-core-label">
                 NO SERVER

@@ -1,17 +1,18 @@
 # Sokeri Labs
 
-**Six small tools for type 1 diabetes, none of them a server.**
+**Small tools for type 1 diabetes, none of them a server.**
 
-The marketing site for six independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
-extension, an exercise planner, a meal memory, a clinic report and a day you can replay. One long page,
-built as a static site, with no accounts, no analytics and no backend.
+The marketing site for independent, free, MIT-licensed tools: an Android Auto cockpit, a browser
+extension, an exercise planner, a meal memory, a clinic report, a day you can replay and an emergency
+lock screen with an offline NFC medical ID. One long page, built as a static site, with no accounts,
+no analytics and no backend.
 
 - **Live site:** https://erdalbirinci.github.io/SokeriLabs/
 - **Privacy, legal and accessibility notice:** https://erdalbirinci.github.io/SokeriLabs/privacy.html
 - **Status:** deployed by GitHub Actions on every push to `main`
 
 <p align="center">
-  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Six tools for type 1. Not one of them phones home, next to a rotating constellation of six coloured nodes." width="880">
+  <img src="docs/screenshots/hero.png" alt="The Sokeri Labs home page: a headline reading Small tools for type 1. Not one of them phones home, next to a rotating constellation of coloured nodes." width="880">
 </p>
 
 ---
@@ -19,7 +20,7 @@ built as a static site, with no accounts, no analytics and no backend.
 ## Contents
 
 - [What this is](#what-this-is)
-- [The six tools](#the-six-tools)
+- [The tools](#the-tools)
 - [The page, section by section](#the-page-section-by-section)
 - [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
@@ -37,19 +38,19 @@ built as a static site, with no accounts, no analytics and no backend.
 
 ## What this is
 
-A single-page site that introduces six separate projects and lets a visitor work out which one to start
+A single-page site that introduces separate projects and lets a visitor work out which one to start
 with. It is deliberately not a product: there is no sign-up, no dashboard, no server, no database, no
 tracking and no build-time dependency on a third-party service.
 
 Everything the page states about the tools is a claim about the tools themselves — an Android Auto app
-that reads the CGM notification, a Manifest V3 extension, two installable PWAs, a browser-only report
-generator and a plain-HTML simulation. The site never implies medical function: each tool is described as
+that reads the CGM notification, a Manifest V3 extension, installable PWAs, a browser-only report
+generator, a plain-HTML simulation and an emergency lock screen. The site never implies medical function: each tool is described as
 *not* a medical device and *not* a dosing calculator, and the footer repeats it.
 
 **What it is not:** a medical device, a dosing calculator, medical advice, or a place to enter health
 data. Nothing you type anywhere on this site is collected or transmitted.
 
-## The six tools
+## The tools
 
 | # | Tool | The moment it owns | Runs on | Data stays | Links |
 | --- | --- | --- | --- | --- | --- |
@@ -59,6 +60,7 @@ data. Nothing you type anywhere on this site is collected or transmitted.
 | 04 | **SokeriPlate** | The fourth hour of a meal | React · IndexedDB · PWA | IndexedDB | [site](https://erdalbirinci.github.io/SokeriPlate/) · [repo](https://github.com/ErdalBirinci/SokeriPlate) |
 | 05 | **SokeriReport** | Before an appointment | Browser, no install | Memory, cleared with the tab | [site](https://erdalbirinci.github.io/SokeriReport/) · [repo](https://github.com/ErdalBirinci/SokeriReport) |
 | 06 | **SokeriQuest** | Learning the day in advance | Plain HTML/CSS/JS, offline | `localStorage` | [site](https://erdalbirinci.github.io/SokeriQuest/) · [repo](https://github.com/ErdalBirinci/SokeriQuest) |
+| 07 | **SokeriID** | The minute you cannot speak for yourself | React · Canvas · Web NFC | `localStorage` | [site](https://erdalbirinci.github.io/SokeriID/) · [repo](https://github.com/ErdalBirinci/SokeriID) |
 
 This repository contains only the marketing site. Each tool lives in its own repository and is deployed to
 its own GitHub Pages address.
@@ -67,15 +69,15 @@ its own GitHub Pages address.
 
 | Section | Anchor | What happens there | Component |
 | --- | --- | --- | --- |
-| Hero | `#top` | Headline, two calls to action, a three.js constellation of six nodes in the six project colours, and a counter row (`06 tools · 00 accounts · 00 servers · MIT`) | `Hero.tsx`, `HeroCanvas.tsx`, `scene/constellation.ts` |
+| Hero | `#top` | Headline, two calls to action, a three.js constellation with one node per tool in its accent colour, and a counter row (the tool count, `00 accounts`, `00 servers`, `MIT`) | `Hero.tsx`, `HeroCanvas.tsx`, `scene/constellation.ts` |
 | Marquee | — | A continuous band of keywords (`Android Auto`, `Libre & Dexcom`, `No accounts`, `MIT licensed`…), hidden from assistive technology | `Marquee.tsx` |
 | 01 — The idea | `#mission` | The problem statement and three commitments: no account, numbers you can argue with, free and MIT-licensed | `Mission.tsx` |
-| 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the six tools and points at the best fit | `ToolFinder.tsx`, `data/toolFinder.ts` |
-| 03 — The tools | `#projects` | Six project cards with a framed interface screenshot, an accent colour per tool, and a modal preview | `Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx` |
-| 04 — The spine | `#system` | A six-spoke SVG that draws itself as you scroll, a demo time-in-range chart you can drag, and a "where the data lives" matrix | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
+| 02 — Find your tool | `#finder` | An interactive three-question matcher (moment, goal, device) that scores the tools and points at the best fit | `ToolFinder.tsx`, `data/toolFinder.ts` |
+| 03 — The tools | `#projects` | One project card per tool, with a framed interface screenshot, an accent colour, and a modal preview | `Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx` |
+| 04 — The spine | `#system` | An SVG with one spoke per tool that draws itself as you scroll, a demo time-in-range chart you can drag, and a "where the data lives" matrix | `System.tsx`, `TIRChart.tsx`, `DataMatrix.tsx` |
 | 05 — The principles | `#approach` | Five habits the tools share: privacy as architecture, deterministic over clever, confidence as a sample size, alerts that earn an interruption, limits stated out loud | `Approach.tsx` |
 | 06 — Contact | `#contact` | Closing statement, contact links, licence and the "not a medical device" note | `Closing.tsx` |
-| Footer | — | The six links, the legal paragraph, the privacy notice link | `Footer.tsx` |
+| Footer | — | The tool links, the legal paragraph, the privacy notice link | `Footer.tsx` |
 
 Two details worth knowing if you touch the layout:
 
@@ -87,22 +89,22 @@ Two details worth knowing if you touch the layout:
 
 ## Screenshots
 
-A twelve-second tour of the home page, from the hero to the six cards
+A twelve-second tour of the home page, from the hero to the cards
 ([`docs/media/tour.mp4`](docs/media/tour.mp4), 280 kB):
 
 <p align="center">
   <a href="docs/media/tour.mp4">
-    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Six tools for type 1. Not one of them phones home, with the constellation of six nodes on the right and the counters 06 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
+    <img src="docs/media/tour.png" alt="A frame from the tour video: the hero headline Small tools for type 1. Not one of them phones home, with the constellation of nodes on the right and the counters 07 tools, 00 accounts, 00 servers, MIT licence along the bottom." width="880">
   </a>
 </p>
 
-The matcher — three questions, six tools, no account:
+The matcher — three questions, one tool to start with, no account:
 
 <p align="center">
   <img src="docs/screenshots/finder.png" alt="The Find your tool section: a card asking Where does type 1 ask the most of you, with four answer buttons." width="880">
 </p>
 
-The six cards, each with a screen of the real interface:
+The cards, each with a screen of the real interface:
 
 <p align="center">
   <img src="docs/screenshots/projects.png" alt="The projects grid: two cards side by side, SokeriPilot and SokeriExtension, each with a framed screenshot and a View interface button." width="880">
@@ -158,7 +160,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 │   ├── manifest.webmanifest       # PWA manifest (relative URLs)
 │   ├── privacy.html               # privacy, legal and accessibility notice
 │   ├── sw.js                      # offline shell, scoped to its own base path
-│   └── preview/                   # six interface screenshots used by the site
+│   └── preview/                   # interface screenshots used by the site
 ├── src/
 │   ├── App.tsx                    # page composition, reveal observer, hash links
 │   ├── index.css                  # design system: tokens, layout, components, themes
@@ -167,7 +169,7 @@ Production bundle: ~187 kB of JavaScript (60 kB gzipped) plus the hero scene loa
 │   │                              # ProjectCard, ProjectModal, System, TIRChart,
 │   │                              # DataMatrix, Approach, Closing, Footer
 │   ├── data/
-│   │   ├── projects.ts            # the six tools: copy, links, accent colours, screenshots
+│   │   ├── projects.ts            # the tools: copy, links, accent colours, screenshots
 │   │   ├── toolFinder.ts          # three questions and their scoring weights
 │   │   └── contact.ts             # GitHub, LinkedIn, site, optional email
 │   ├── fonts/                     # Inter Tight (variable) and Instrument Serif italic
@@ -194,7 +196,7 @@ npm run dev        # http://127.0.0.1:5173
 | `npm run build:og` | Renders `docs/brand/og-card.html` to `public/og.jpg` |
 | `npm run build:icons` | Renders the PNG icons (32, 180, 192, 512, maskable 512) from the mark |
 | `npm run check:icons` | Proves every declared favicon, Apple touch icon and manifest icon exists at its size |
-| `npm run check:status` | Asks the six published sites for `status.json` and checks the version chips' source
+| `npm run check:status` | Asks every published site for `status.json` and checks the version chips' source
 | `npm run preview` | Serves the production build at `http://127.0.0.1:4173/SokeriLabs/` |
 | `npm run e2e` | Playwright test of the service worker's cache rules against the production build |
 
@@ -232,7 +234,7 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
    Re-capture the images, look at them, then run `npm run screenshots:accept`.
 
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
-external URLs (including the six tools' sites and repositories) against the network. It also runs every
+external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
 also fetches each tool's `status.json`, because a missing version chip is otherwise silent. The checker
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
@@ -304,7 +306,7 @@ The site is built to make a consent banner unnecessary rather than to fake one:
 - Hosting is GitHub Pages, which keeps technical request logs as the hosting provider; that, the legal
   basis, the EU/EEA transfer position, GDPR rights and the complaint route are written out in
   [`public/privacy.html`](public/privacy.html) (live at `/privacy.html`).
-- The six tools are described as not medical devices and not dosing calculators; the site makes no
+- The tools are described as not medical devices and not dosing calculators; the site makes no
   diagnostic, preventive or therapeutic claim.
 
 <p align="center">
@@ -342,7 +344,7 @@ unaffected.
 
 ## Licence
 
-Released under the [MIT licence](LICENSE), like the six tools themselves: use it, fork it, translate it,
+Released under the [MIT licence](LICENSE), like the tools themselves: use it, fork it, translate it,
 change the copy for your own projects, with the copyright notice kept in copies. Translations of the site
 or of any tool are explicitly welcome — see [`src/data/contact.ts`](src/data/contact.ts) for the contact
 links.

@@ -99,7 +99,7 @@ export default function Nav() {
         </button>
 
         <a className="nav__cta" href="#projects">
-          All six
+          All tools
           <span aria-hidden="true">→</span>
         </a>
       </div>

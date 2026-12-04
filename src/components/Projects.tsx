@@ -25,14 +25,15 @@ export default function Projects({ focusId, onOpen }: Props) {
               03 — The tools
             </p>
             <h2 className="h2 reveal">
-              Six tools, each owning
+              Small tools, each owning
               <br />
               <em>one</em> moment.
             </h2>
           </div>
           <p className="projects__intro reveal">
             Independently useful, deliberately small: a cockpit, a toolbar, a session plan, a meal memory,
-            a clinic report, and a day you can replay. Open any card to look inside.
+            a clinic report, a day you can replay, and a lock screen that speaks for you. Open any card to
+            look inside.
           </p>
         </div>
 

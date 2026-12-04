@@ -15,11 +15,11 @@ export default function Footer() {
             <span className="brand__word">Sokeri</span>
             <span className="brand__badge">Labs</span>
           </a>
-          <p>Six small tools for type 1 diabetes, built to keep your data where it belongs.</p>
+          <p>Small tools for type 1 diabetes, built to keep your data where it belongs.</p>
         </div>
 
         <div className="footer__projects">
-          <span className="footer__col-title">The six</span>
+          <span className="footer__col-title">The tools</span>
           <ul>
             {projects.map((project) => (
               <li key={project.id}>
@@ -44,7 +44,7 @@ export default function Footer() {
 
       <div className="shell footer__legal">
         <p>
-          The six projects are personal, independent and educational. None of them is a medical device or
+          The projects are personal, independent and educational. None of them is a medical device or
           a dosing calculator, and nothing on this site is medical advice. Always follow the plan from your
           diabetes team; in an emergency, contact your local emergency number. This site sets no cookies,
           runs no analytics and loads nothing from third parties; the privacy notice explains what the

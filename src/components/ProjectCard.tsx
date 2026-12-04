@@ -12,7 +12,7 @@ type Props = {
 export default function ProjectCard({ project, focused, onOpen, onHover }: Props) {
   const card = useRef<HTMLElement>(null)
 
-  // The hub is the only page that knows all six tools, so it asks each one's own
+  // The hub is the only page that knows every tool, so it asks each one's own
   // status.json what is deployed. A missing or unreadable file simply means no
   // chip: the card must never depend on another repository being reachable.
   const [version, setVersion] = useState<string | null>(null)

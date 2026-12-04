@@ -188,6 +188,38 @@ export const projects: Project[] = [
       { src: previewShot('quest-1.webp'), caption: 'A simulated day' },
     ],
   },
+  {
+    id: 'sokeriid',
+    index: '07',
+    name: 'SokeriID',
+    discipline: 'Rescue',
+    platform: 'React · Canvas · Web NFC',
+    tagline: 'Your lock screen should speak for you.',
+    description:
+      'A studio that turns the wallpaper you already have into a medical notice a stranger can read: the insulin you take, the insulin nobody should give you while you are unconscious, and the people who can answer for you. The same record is written to an ordinary NFC tag that needs no battery, app or network.',
+    features: [
+      'Lock screen at your phone’s exact pixels, a wallet card and an A4 sheet of eight',
+      'NFC payload fitted to NTAG213, 215 or 216 by priority, never cut mid-sentence',
+      'Contrast measured on the pixels it actually painted, with a QR fallback for iPhones',
+    ],
+    tags: ['Canvas', 'NFC tag', 'Offline'],
+    accent: '#B3261E',
+    accentSoft: 'rgba(179, 38, 30, 0.12)',
+    live: 'https://erdalbirinci.github.io/SokeriID/',
+    repo: 'https://github.com/ErdalBirinci/SokeriID',
+    // /studio and /legal are client routes served through 404.html, so GitHub Pages
+    // answers them with a 404 status even though the app renders. Linking the root
+    // keeps the published-link check honest.
+    tryLink: 'https://erdalbirinci.github.io/SokeriID/',
+    docsLink: 'https://github.com/ErdalBirinci/SokeriID#readme',
+    storage: 'localStorage on your device',
+    leavesDevice: 'No',
+    preview: [
+      { src: previewShot('id-live.webp'), caption: 'The studio, beside the lock screen it exports' },
+      { src: previewShot('id-1.webp'), caption: 'The generated lock screen' },
+      { src: previewShot('id-2.webp'), caption: 'The exports and the NFC tag writer' },
+    ],
+  },
 ]
 
 export const projectById = (id: string | null | undefined) =>

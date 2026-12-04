@@ -1,6 +1,6 @@
 name: Links
 
-# The six tools are linked from this page by name, so a repository rename or a
+# The tools are linked from this page by name, so a repository rename or a
 # site that stops answering breaks a claim the site makes. The weekly run checks
 # the live URLs without anyone pushing anything.
 on:
@@ -40,7 +40,7 @@ jobs:
           base: /SokeriLabs/
 
       # Each tool's card fetches status.json for its version chip. A missing or
-      # malformed file only removes the chip, so it needs its own check. The six
+      # malformed file only removes the chip, so it needs its own check. The tool
       # sites are outside this repository, which is why this runs weekly and on
       # demand instead of gating every pull request.
       - name: Version badges are published

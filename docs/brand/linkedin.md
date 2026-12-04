@@ -9,13 +9,13 @@ repeats the brand; it says what the page is for.
 Recommended — says what it is and what it refuses to do, in one breath:
 
 ```
-Six tools for type 1 diabetes. Not one of them phones home.
+Small tools for type 1 diabetes. Not one of them phones home.
 ```
 
 Alternatives:
 
 ```
-Six small tools for type 1 diabetes — no accounts, no servers, nothing uploaded.
+Small tools for type 1 diabetes — no accounts, no servers, nothing uploaded.
 ```
 
 ```
@@ -28,7 +28,7 @@ The long version, for the About section (the "see more" cut is around 300 charac
 paragraph has to stand on its own):
 
 ```
-Sokeri Labs builds six small, independent tools for type 1 diabetes — each one for a moment the condition makes you repeat every day.
+Sokeri Labs builds small, independent tools for type 1 diabetes — each one for a moment the condition makes you repeat every day.
 
 SokeriPilot puts glucose, trend and reading age beside navigation on an Android Auto screen, so your eyes stay on the road.
 SokeriExtension keeps the current glucose value in the browser toolbar, straight from the CGM tab you already have open.
@@ -36,11 +36,12 @@ SokeriSport plans a training session around glucose, insulin on board and the ho
 SokeriPlate is a quiet meal memory: what you ate, what it did, and what you would change next time.
 SokeriReport turns the last weeks into a clinic-ready report you can hand to your diabetes team.
 SokeriQuest replays a day in three dimensions, so patterns are easier to see than in a table.
+SokeriID turns the lock screen you already have into an emergency medical notice, and writes the same record to an offline NFC tag.
 
 How we build
 No accounts. No servers. No analytics, no third-party requests, nothing uploaded. Each tool runs on your device and keeps its data there; if a tool can send anything anywhere, it says so plainly and only after you configure it. Every project is MIT-licensed and public on GitHub.
 
-The six tools are personal and educational. None is a medical device or a dosing calculator, and nothing here is medical advice.
+The tools are personal and educational. None is a medical device or a dosing calculator, and nothing here is medical advice.
 
 erdalbirinci.github.io/SokeriLabs
 ```
@@ -48,7 +49,7 @@ erdalbirinci.github.io/SokeriLabs
 The short version, when the long one is too much:
 
 ```
-Sokeri Labs builds six small, independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report and a day you can replay. No accounts, no servers, nothing uploaded. Every tool runs on your device, is MIT-licensed and public on GitHub — and none of them is a medical device.
+Sokeri Labs builds small, independent tools for type 1 diabetes: an Android Auto cockpit, a browser extension, an exercise planner, a meal memory, a clinic report, a day you can replay and an emergency lock screen with an offline NFC medical ID. No accounts, no servers, nothing uploaded. Every tool runs on your device, is MIT-licensed and public on GitHub — and none of them is a medical device.
 
 erdalbirinci.github.io/SokeriLabs
 ```
@@ -59,11 +60,11 @@ Measured on the text as written above, without the surrounding code fence:
 
 | Field | Length | Limit |
 | --- | --- | --- |
-| Recommended tagline | 59 | 120 |
-| Tagline alternative 1 | 80 | 120 |
+| Recommended tagline | 61 | 120 |
+| Tagline alternative 1 | 76 | 120 |
 | Tagline alternative 2 | 72 | 120 |
-| About, long version | 1,223 | 2,000 |
-| About, short version | 379 | 2,000 |
+| About, long version | 1,347 | 2,000 |
+| About, short version | 432 | 2,000 |
 
 ## Other fields
 
@@ -77,5 +78,5 @@ Measured on the text as written above, without the surrounding code fence:
 - **Banner:** the lockup on the page background, with the tagline under it — the same ingredients as
   `docs/brand/og-card.html`, at 1128×191.
 - **Specialties:** type 1 diabetes, CGM, Android Auto, browser extension, exercise and glucose, meal
-  memory, clinic report, offline-first, privacy, no accounts.
+  memory, clinic report, emergency medical ID, offline NFC, offline-first, privacy, no accounts.
 - **Hashtags:** #Type1Diabetes #T1D #CGM #DIYDiabetes #OpenSource #PrivacyFirst

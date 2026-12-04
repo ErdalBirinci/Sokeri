@@ -2,8 +2,8 @@
 /**
  * Each tool's site publishes status.json, and the project cards read it for the
  * version chip. A missing or malformed file does not break the page — the chip
- * simply disappears — so it can go unnoticed for weeks. This check asks all six
- * published sites for the file and compares it with what the page claims: the
+ * simply disappears — so it can go unnoticed for weeks. This check asks every
+ * published site for the file and compares it with what the page claims: the
  * tool's name, its live URL and a version string.
  *
  * It talks to the network, so it runs on the weekly schedule rather than on
@@ -13,6 +13,11 @@ import { readFile } from 'node:fs/promises'
 
 const SOURCE = 'src/data/projects.ts'
 
+// Tools that do not publish a status.json yet, so their card has no version
+// chip. They are named here rather than silently skipped: a 404 for any other
+// tool still fails, because that means a published badge went missing.
+const WITHOUT_STATUS = new Set(['SokeriID'])
+
 // Each project object has one `name` before its `live` URL; the lazy match
 // pairs them without needing a TypeScript parser.
 const source = await readFile(SOURCE, 'utf8')
@@ -21,13 +26,17 @@ const projects = [...source.matchAll(/name: '([^']+)',[\s\S]*?live: '([^']+)'/g)
   live: match[2],
 }))
 
-if (projects.length !== 6) {
-  console.error(`Expected six projects in ${SOURCE}, found ${projects.length}.`)
+// The regex is lazy, so it can stop early without saying so. Counting the ids
+// independently proves every project object was paired with its live URL.
+const expected = [...source.matchAll(/^ {4}id: '/gm)].length
+if (projects.length !== expected) {
+  console.error(`Expected ${expected} projects in ${SOURCE}, found ${projects.length}.`)
   process.exit(1)
 }
 
 const failures = []
 const lines = []
+let skipped = 0
 const VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 
 async function check({ name, live }) {
@@ -38,6 +47,11 @@ async function check({ name, live }) {
       headers: { 'cache-control': 'no-cache' },
       signal: AbortSignal.timeout(15_000),
     })
+    if (response.status === 404 && WITHOUT_STATUS.has(name)) {
+      skipped += 1
+      lines.push(`SKIP ${name.padEnd(16)} no status.json yet`)
+      return
+    }
     if (response.status !== 200) throw new Error(`HTTP ${response.status}`)
 
     const type = (response.headers.get('content-type') ?? '').split(';')[0].trim()
@@ -64,4 +78,6 @@ if (failures.length) {
   for (const failure of failures.sort()) console.error(`  - ${failure}`)
   process.exit(1)
 }
-console.log(`\nAll ${projects.length} status.json files report the name, URL and version the page shows.`)
+console.log(
+  `\n${projects.length - skipped} of ${projects.length} status.json files report the name, URL and version the page shows.`,
+)

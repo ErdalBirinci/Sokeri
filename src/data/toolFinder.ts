@@ -20,6 +20,7 @@ export const questions: Question[] = [
       { label: 'In front of a browser', scores: { sokeriextension: 3, sokerireport: 1 } },
       { label: 'Around a training session', scores: { sokerisport: 3, sokeriquest: 1 } },
       { label: 'Three hours after a meal', scores: { sokeriplate: 3, sokerisport: 1 } },
+      { label: 'In an emergency, when I cannot speak for myself', scores: { sokeriid: 3 } },
     ],
   },
   {
@@ -37,7 +38,7 @@ export const questions: Question[] = [
   {
     id: 'device',
     prompt: 'How do you want to run it?',
-    hint: 'All six work without an account.',
+    hint: 'Every one of them works without an account.',
     options: [
       { label: 'On a car screen', scores: { sokeripilot: 3 } },
       { label: 'In a browser tab', scores: { sokeriextension: 3, sokerireport: 1 } },

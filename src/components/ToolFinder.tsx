@@ -55,8 +55,8 @@ export default function ToolFinder({ onOpen }: Props) {
             </h2>
           </div>
           <p className="finder__lede reveal">
-            None of these replace a care team. But one of them probably fits your day better than the other
-            five — answer three questions and see which.
+            None of these replace a care team. But one of them probably fits your day better than the rest
+            — answer three questions and see which.
           </p>
         </div>
 
