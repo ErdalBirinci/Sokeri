@@ -240,8 +240,8 @@ Opening `dist/index.html` from the filesystem will not work: the assets are abso
 `.github/workflows/links.yml` checks every link the site publishes — internal paths against `dist/`,
 external URLs (including every tool's site and repository) against the network. It also runs every
 Monday, so a renamed repository or a site that stops answering is noticed without a push; on that run it
-also fetches each tool's `status.json`, because a missing version chip is otherwise silent. A tool that
-does not publish one yet (SokeriID today) is listed as skipped rather than failing the run. The checker
+also fetches each tool's `status.json`, because a missing version chip is otherwise silent. All seven
+tools publish one, so any 404 or malformed file fails that run instead of quietly dropping a chip. The checker
 lives in `.github/actions/doc-links/`, a composite action the other Sokeri repositories can call:
 
 ```yaml

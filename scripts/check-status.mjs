@@ -13,11 +13,6 @@ import { readFile } from 'node:fs/promises'
 
 const SOURCE = 'src/data/projects.ts'
 
-// Tools that do not publish a status.json yet, so their card has no version
-// chip. They are named here rather than silently skipped: a 404 for any other
-// tool still fails, because that means a published badge went missing.
-const WITHOUT_STATUS = new Set(['SokeriID'])
-
 // Each project object has one `name` before its `live` URL; the lazy match
 // pairs them without needing a TypeScript parser.
 const source = await readFile(SOURCE, 'utf8')
@@ -36,7 +31,6 @@ if (projects.length !== expected) {
 
 const failures = []
 const lines = []
-let skipped = 0
 const VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 
 async function check({ name, live }) {
@@ -47,11 +41,6 @@ async function check({ name, live }) {
       headers: { 'cache-control': 'no-cache' },
       signal: AbortSignal.timeout(15_000),
     })
-    if (response.status === 404 && WITHOUT_STATUS.has(name)) {
-      skipped += 1
-      lines.push(`SKIP ${name.padEnd(16)} no status.json yet`)
-      return
-    }
     if (response.status !== 200) throw new Error(`HTTP ${response.status}`)
 
     const type = (response.headers.get('content-type') ?? '').split(';')[0].trim()
@@ -79,5 +68,5 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(
-  `\n${projects.length - skipped} of ${projects.length} status.json files report the name, URL and version the page shows.`,
+  `\n${projects.length} status.json files report the name, URL and version the page shows.`,
 )
